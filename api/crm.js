@@ -473,6 +473,41 @@ async function schedule(b, by) {
   return { scheduled: rows.length, first: `${times[0].date} ${times[0].time}`, last: `${times.at(-1).date} ${times.at(-1).time}` };
 }
 
+// ---- Daily auto-plan: after 18:00 (Lisbon) the clock queues «Primeiro contacto» for the next working day, 10 at 09:00 + 10 at 14:00.
+// Off with settings auto_plan = 'off'. Skips weekends, Portuguese public holidays, and days that already have e-mails queued.
+function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(Date.UTC(y, mo - 1, da)); }
+function holiday(date) {
+  if (['01-01', '04-25', '05-01', '06-10', '08-15', '10-05', '11-01', '12-01', '12-08', '12-25'].includes(date.slice(5))) return true;
+  const e = easter(Number(date.slice(0, 4))), off = (n) => new Date(e.getTime() + n * 864e5).toISOString().slice(0, 10);
+  return date === off(-2) || date === off(60); // Good Friday, Corpus Christi
+}
+const shortName = (n) => { let s = String(n || '').split(/\s+[-–|]\s+|,/)[0].replace(/\b(Lda|S\.?A|Unipessoal)\.?$/i, '').trim(); if (s === s.toUpperCase() && s.length > 5) s = s.toLowerCase().replace(/(^|\s)\S/g, (x) => x.toUpperCase()); return s; };
+const fillTpl = (t, c) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => ({ empresa: shortName(c.name), dominio: c.domain || '', site: c.website || '', cidade: (c.city || '').split('|')[0].trim(), setor: c.category || '', email: c.email || '' }[k] ?? m));
+async function autoPlan() {
+  const [cfg] = await q(`select value from settings where key='auto_plan'`);
+  if (cfg?.value === 'off') return { auto: 'desligado' };
+  const now = lisbonNow(), today = now.slice(0, 10);
+  if (now.slice(11) < '18:00') return { auto: 'antes das 18h' };
+  const [last] = await q(`select value from settings where key='auto_plan_last'`);
+  if (last?.value === today) return { auto: 'já feito hoje' };
+  await q(`insert into settings (key,value) values ('auto_plan_last',$1) on conflict (key) do update set value=$1`, [today]);
+  const d = new Date(`${today}T12:00:00Z`);
+  do d.setUTCDate(d.getUTCDate() + 1); while ([0, 6].includes(d.getUTCDay()) || holiday(d.toISOString().slice(0, 10)));
+  const day = d.toISOString().slice(0, 10);
+  const [{ n }] = await q(`select count(*)::int n from outbox where status='agendado' and (send_at at time zone 'Europe/Lisbon')::date=$1::date`, [day]);
+  if (n) return { auto: `${day} já tem ${n}` };
+  const [tpl] = await q(`select subject, body from templates where name='Primeiro contacto'`);
+  if (!tpl) return { auto: 'falta o modelo' };
+  const items = (await candidates({ n: 60 })).filter((c) => (c.city || '').trim())
+    .map((c) => ({ company_id: c.id, to: c.email, subject: fillTpl(tpl.subject, c), body: fillTpl(tpl.body, c) }))
+    .filter((it) => !mail.FORBIDDEN.test(it.subject + it.body) && !/\{\w+\}/.test(it.subject + it.body)).slice(0, 20);
+  if (!items.length) { await notify('Sem empresas para agendar', 'Já não há leads com email para o próximo dia útil. É preciso procurar mais empresas.', 'https://destaca.site/crm/', 4); return { auto: 'sem empresas' }; }
+  const half = Math.ceil(items.length / 2);
+  const r = await schedule({ items, start_date: day, slots: [{ time: '09:00', count: half }, { time: '14:00', count: items.length - half }] }, 'automático');
+  await notify(`${r.scheduled} emails agendados`, `Para ${day.split('-').reverse().slice(0, 2).join('/')}, às 09:00 e às 14:00. Podes ver ou cancelar em Envios.`, 'https://destaca.site/crm/', 3);
+  return { auto: r };
+}
+
 // Sends what is due. Safe to call often and from several places at once (rows are claimed with SKIP LOCKED).
 async function tick() {
   if (!mail.ready()) return { sent: 0, waiting: 'gmail' };
@@ -590,7 +625,8 @@ module.exports = async function handler(req, res) {
     // Every 5 min: read Gmail (and notify phones of new client mail), then send what is due.
     if (a === 'tick' && same(String(req.headers.authorization || ''), `Bearer ${cronKey()}`)) {
       const read = mail.ready() ? await syncMail().catch((e) => ({ error: e.message, detail: e.responseText || e.response || undefined, auth_failed: e.authenticationFailed || undefined })) : { waiting: 'gmail' };
-      return send(200, { read, ...(await tick()) });
+      const planned = await autoPlan().catch((e) => ({ auto: 'erro: ' + e.message }));
+      return send(200, { read, ...(await tick()), ...planned });
     }
 
     const by = await who(req);
