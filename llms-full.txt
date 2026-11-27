@@ -59,7 +59,11 @@ Destaca (destaca.site) is a Portuguese web design and SEO studio. It builds fast
 - [Página principal](https://destaca.site/): serviços, casos reais, processo, preços, perguntas frequentes e contacto.
 - [Criação de sites](https://destaca.site/criacao-de-sites/): sites à medida para empresas, desde 490 €.
 - [Melhoramento de sites](https://destaca.site/melhoramento-de-sites/): correção de SEO, velocidade e telemóvel de um site existente, 290 €.
-- [SEO local e Google Maps](https://destaca.site/seo-local/): Google Business Profile, pesquisas locais e com IA, desde 90 €/mês.
+- [Empresa de SEO em Braga: SEO local e Google Maps](https://destaca.site/seo-local/): Google Business Profile, pesquisas locais e com IA, desde 90 €/mês.
+- [SEO para IA (GEO)](https://destaca.site/seo-para-ia/): aparecer no ChatGPT, Gemini, Perplexity e nos resumos com IA do Google; incluído no SEO Mensal Profissional (290 €/mês).
+- [Gestão do Google Business Profile](https://destaca.site/gestao-google-business-profile/): criação, verificação, otimização e publicações mensais da ficha no Google Maps, desde 90 €/mês.
+- [Sobre nós](https://destaca.site/sobre/): quem somos e como trabalhamos.
+- [Contacto](https://destaca.site/contacto/): email, telefone e formulário.
 - [Análise SEO](https://destaca.site/analise-seo/): as 19 verificações da análise automática.
 - [Sites para construção civil](https://destaca.site/sites-para-construcao-civil/)
 - [Sites para clínicas e estética](https://destaca.site/sites-para-clinicas/)
@@ -148,6 +152,74 @@ Perguntas frequentes:
 - Há fidelização? Não. Os planos são mensais e podes cancelar quando quiseres, com efeito no mês seguinte.
 - Só fazem SEO local em Braga? Não. Estamos em Braga, mas fazemos SEO local para negócios de todo o país: o trabalho é feito para a zona onde estão os teus clientes.
 - Fazem SEO para aparecer no ChatGPT? Sim. Escrevemos respostas claras às perguntas dos teus clientes, acrescentamos dados estruturados e mantemos a informação do negócio igual em todo o lado. Está incluído no plano SEO Mensal Profissional.
+
+## SEO para IA (GEO) em Braga: aparecer no ChatGPT e no Gemini
+https://destaca.site/seo-para-ia/
+
+SEO para IA (GEO) em Braga e em todo o país: preparamos o teu site e a tua presença online para seres citado pelo ChatGPT, Gemini, Perplexity e as respostas com IA do Google.
+
+Em vez de abrir dez sites, muita gente pergunta diretamente a uma IA: «qual a melhor clínica dentária em Braga?» ou «quem faz sites para restaurantes no Minho?». O próprio Google mostra agora um resumo feito por IA antes dos resultados normais.
+Estas ferramentas respondem com o que encontram na internet: o teu site, a ficha do Google, as avaliações e o que outros sites dizem de ti. O GEO (Generative Engine Optimization) é o trabalho de tornar essa informação clara, completa e fácil de citar.
+
+Preços (sem IVA):
+- SEO Mensal Profissional: 290 €/mês. Inclui o SEO para IA, quatro artigos por mês, análise da concorrência, diretórios locais e reunião mensal.
+
+Perguntas frequentes:
+- O que é o GEO? GEO quer dizer Generative Engine Optimization: preparar o teu site e a tua presença online para seres citado nas respostas de ferramentas de IA como o ChatGPT, o Gemini, o Perplexity e os resumos com IA do Google.
+- O GEO substitui o SEO? Não. As IAs usam muito do que já conta para o Google: um site claro, rápido e bem estruturado, a ficha no Google Maps e as avaliações. O GEO acrescenta respostas mais diretas e informação mais consistente.
+- Garantem que apareço no ChatGPT? Não. Ninguém controla as respostas das IAs. Podemos garantir que a informação do teu negócio está clara, completa e igual em todo o lado, que é o que aumenta as hipóteses de seres citado, e mostramos todos os meses o que mudou.
+- Quanto tempo demora? As alterações ao site ficam feitas nas primeiras semanas. As IAs atualizam o que sabem em ritmos diferentes, por isso conta com alguns meses para ver resultados consistentes.
+- Já fazem isto no vosso site? Sim. O destaca.site tem dados estruturados, perguntas frequentes, um llms.txt e um llms-full.txt com o texto de todas as páginas. É o mesmo trabalho que fazemos para os clientes.
+
+## Gestão do Google Business Profile em Braga
+https://destaca.site/gestao-google-business-profile/
+
+Gestão do Google Business Profile (Google Meu Negócio) em Braga e em todo o país: criação, verificação, otimização, publicações mensais e resposta a avaliações. Desde 90 € por mês.
+
+Quando alguém pesquisa o teu serviço com a tua zona, o Google mostra primeiro um mapa com alguns negócios. Essa informação vem do Google Business Profile, que antes se chamava Google Meu Negócio.
+Uma ficha incompleta, sem fotografias ou parada há meses passa à frente de poucos. Uma ficha bem tratada aparece mais vezes, recebe mais chamadas e dá mais confiança a quem ainda está a escolher.
+
+Preços (sem IVA):
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+- SEO Mensal: 190 €/mês. Tudo do Iniciante, auditoria inicial, SEO local, dois artigos por mês e relatório com posições.
+
+Perguntas frequentes:
+- O Google Business Profile é o mesmo que o Google Meu Negócio? Sim. O Google mudou o nome de Google Meu Negócio para Google Business Profile, mas é a mesma ficha que aparece no Google Maps e nas pesquisas.
+- A ficha fica em meu nome? Sim. A ficha é tua e tu és o proprietário. Nós entramos como gestores, e podes retirar-nos o acesso quando quiseres.
+- Preciso de morada para ter ficha? Não. Se vais a casa dos clientes, a ficha pode mostrar só a área de serviço, sem a morada.
+- Podem apagar avaliações negativas? Não, e desconfia de quem prometa isso. O Google só remove avaliações que violem as regras. O que fazemos é ajudar-te a responder bem e a ter mais avaliações de clientes satisfeitos.
+- Há fidelização? Não. Os planos são mensais e podes cancelar quando quiseres, com efeito no mês seguinte.
+
+## Sobre nós: a Destaca, agência de sites e SEO em Braga
+https://destaca.site/sobre/
+
+Quem somos: a Destaca é uma agência de criação de sites e SEO de Braga, fundada por Diogo Machado e Afonso Fernandes, para pequenas empresas de Portugal e da Europa.
+
+A Destaca foi fundada por Diogo Machado e Afonso Fernandes, dois amigos com mais de quatro anos de experiência em desenvolvimento web e marketing digital.
+Trabalhamos a partir de Braga para empresas de todo o país e de outros países europeus, em português, inglês e espanhol. Fazemos sites de apresentação rápidos e trabalho de SEO local e técnico, sempre com preço fechado e explicado em linguagem simples.
+
+Perguntas frequentes:
+- Onde fica a Destaca? Estamos em Braga. Reunimos no teu negócio ou num café em Braga e arredores, e fazemos reuniões online para o resto do país e da Europa.
+- Com que empresas trabalham? Pequenas e médias empresas: restaurantes, clínicas, oficinas, construção civil, contabilistas, lojas e serviços locais. Alguns dos sites que fizemos estão em Casos.
+- Trabalham fora de Portugal? Sim, dentro da Europa, em português, inglês e espanhol. Não trabalhamos com empresas fora da Europa.
+- Como posso falar convosco? Por email para contacto@destaca.site, pelo telefone 928 428 083 ou pelo formulário de pedido. Vê todos os contactos em Contacto.
+
+## Contacto: fala com a Destaca, sites e SEO em Braga
+https://destaca.site/contacto/
+
+Contactos da Destaca, agência de sites e SEO em Braga: email contacto@destaca.site, telefone 928 428 083 e formulário de pedido. Respondemos em 24 horas úteis.
+
+Email: contacto@destaca.site
+Telefone: 928 428 083
+Instagram: @destacasite
+Onde estamos: Braga, Portugal. Trabalhamos para todo o país e para outros países europeus.
+Línguas: português, inglês e espanhol.
+
+Perguntas frequentes:
+- Quanto tempo demoram a responder? Respondemos em 24 horas úteis a emails e pedidos do formulário.
+- A primeira conversa tem algum custo? Não. A primeira conversa e o diagnóstico ao que já tens online servem para percebermos o teu caso e não te obrigam a nada.
+- Podemos reunir presencialmente? Sim, em Braga e arredores. Para outras zonas, fazemos reuniões online.
+- Já tenho site. O que devo enviar? O endereço do site e o que gostavas de melhorar. Também podes fazer primeiro a análise SEO e enviar-nos o resultado.
 
 ## Análise SEO ao teu site em segundos
 https://destaca.site/analise-seo/
