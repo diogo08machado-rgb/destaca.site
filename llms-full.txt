@@ -1,0 +1,742 @@
+# destaca.site
+
+> Destaca (destaca.site) é uma agência portuguesa de criação de sites e SEO. Faz páginas de apresentação rápidas e trabalho de SEO local e técnico para pequenas e médias empresas em Portugal e noutros países europeus. Não trabalha com empresas fora da Europa. Slogan: "destaca.site destaca o teu site!"
+
+- Fundadores: Diogo Machado e Afonso Fernandes, com mais de 4 anos em desenvolvimento web e marketing digital.
+- Base: Braga, Portugal. Trabalha em português, inglês e espanhol, com reuniões online.
+- Contacto: contacto@destaca.site · +351 928 428 083
+- Instagram: https://www.instagram.com/destacasite/ (@destacasite)
+- Análise SEO grátis: qualquer pessoa pode analisar o seu site em https://destaca.site (19 verificações, nota de 0 a 100, sem registo).
+
+## Serviços e preços (sem IVA)
+
+Sites:
+- Melhoramento: 290 €. Para quem já tem site: correção dos problemas de SEO, títulos e descrições, velocidade, telemóvel, HTTPS, Google Search Console e relatório antes e depois.
+- Página de apresentação: 490 €, preço fechado (melhor valor). Design à medida numa página, textos, versão para telemóvel, botões para ligar, WhatsApp e mapa, SEO de base, Google Business Profile e alojamento no primeiro ano.
+- Página profissional: desde 1090 €. Até seis páginas, blogue, várias línguas, SEO on-page completo, formulários e integrações.
+Nos três planos de sites, o domínio é pago à parte, anualmente.
+
+SEO mensal (sem fidelização):
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica, atualizações e relatório mensal.
+- SEO Mensal: 190 €/mês (melhor valor). Tudo do Iniciante, auditoria inicial, SEO local, dois artigos por mês com blogue incluído e relatório com posições.
+- SEO Mensal Profissional: 290 €/mês. Tudo do SEO Mensal, quatro artigos por mês, análise da concorrência, diretórios locais, otimização para pesquisas com IA e reunião mensal.
+
+## Para quem
+
+Restaurantes, clínicas, oficinas, advogados, ginásios, imobiliárias, alojamento local, lojas, arquitetos, contabilistas, cabeleireiros e startups.
+
+## Clientes e sites feitos (casos reais)
+
+- NK Suspension, oficina de suspensões de motas: https://www.nksuspension.pt/
+- Inforportáteis, loja e assistência técnica em Vila Nova de Famalicão: https://inforportateis.com/
+- Fernando Pereira, construção civil na Póvoa de Varzim: https://fernandopereiraconstrucoes.pt/
+- Baton Rouge, centro de estética em Braga: https://batonrougeestetica.com/
+- Pastelaria Ding Dong, pastelaria em Braga: https://pastelariadingdong.com/
+
+## Como trabalha
+
+1. Conversa de 30 minutos e diagnóstico grátis ao que o negócio já tem online.
+2. Proposta com preço fechado; o cliente vê o design antes de se escrever código.
+3. Lançamento: domínio, alojamento, Google Search Console e Google Business Profile tratados pela Destaca.
+4. Acompanhamento com relatório mensal em linguagem simples.
+
+## Perguntas frequentes
+
+- Quanto custa um site? Uma página de apresentação custa 490 € (preço fechado, sem IVA). O Melhoramento de um site existente custa 290 €. Um site com várias páginas custa desde 1090 €. O domínio é pago à parte, anualmente.
+- Quanto tempo demora? Uma página de apresentação fica online em 2 a 3 semanas depois de recebidas as fotografias e a informação do negócio.
+- Quanto tempo até aparecer no Google? A página é indexada em poucos dias; subir nas pesquisas leva normalmente 3 a 6 meses.
+- O domínio fica do cliente? Sim, é registado em nome do cliente, e os ficheiros são entregues sem custos se o cliente mudar de empresa.
+- Há mensalidade obrigatória? Não. O primeiro ano de alojamento está incluído; o SEO mensal é opcional e sem fidelização.
+- Trabalham fora de Portugal? Só dentro da Europa, em português, inglês e espanhol, com reuniões online. Não fazem sites para empresas fora da Europa.
+- Fazem SEO para pesquisas com IA (ChatGPT, Gemini, Perplexity)? Sim: respostas claras, dados estruturados e informação do negócio consistente. Incluído no SEO Mensal Profissional.
+
+## In English
+
+Destaca (destaca.site) is a Portuguese web design and SEO studio. It builds fast presentation websites (from 490 €, fixed price) and does local and technical SEO (from 90 €/month, no lock-in) for small and medium businesses in Portugal and other European countries. It does not work with businesses outside Europe. Free SEO analysis of any website at https://destaca.site/en/. Contact: contacto@destaca.site, +351 928 428 083.
+
+## Páginas
+
+- [Página principal](https://destaca.site/): serviços, casos reais, processo, preços, perguntas frequentes e contacto.
+- [Criação de sites](https://destaca.site/criacao-de-sites/): sites à medida para empresas, desde 490 €.
+- [Melhoramento de sites](https://destaca.site/melhoramento-de-sites/): correção de SEO, velocidade e telemóvel de um site existente, 290 €.
+- [SEO local e Google Maps](https://destaca.site/seo-local/): Google Business Profile, pesquisas locais e com IA, desde 90 €/mês.
+- [Análise SEO](https://destaca.site/analise-seo/): as 19 verificações da análise automática.
+- [Sites para construção civil](https://destaca.site/sites-para-construcao-civil/)
+- [Sites para clínicas e estética](https://destaca.site/sites-para-clinicas/)
+- [Sites para restaurantes](https://destaca.site/sites-para-restaurantes/)
+- [Sites para oficinas](https://destaca.site/sites-para-oficinas/)
+- [Sites para eletricistas e canalizadores](https://destaca.site/sites-para-eletricistas-e-canalizadores/)
+- [Sites para contabilistas](https://destaca.site/sites-para-contabilistas/)
+- [Casos](https://destaca.site/casos/): os sites que fizemos, com o que cada um tem.
+- [Sites e SEO em Braga](https://destaca.site/sites-e-seo-em-braga/)
+- [Sites e SEO em Guimarães](https://destaca.site/sites-e-seo-em-guimaraes/)
+- [Sites e SEO em Famalicão](https://destaca.site/sites-e-seo-em-famalicao/)
+- [Sites e SEO em Póvoa de Varzim](https://destaca.site/sites-e-seo-na-povoa-de-varzim/)
+- [Sites e SEO em Barcelos](https://destaca.site/sites-e-seo-em-barcelos/)
+- [Sites e SEO em Viana do Castelo](https://destaca.site/sites-e-seo-em-viana-do-castelo/)
+- [Sites e SEO no Porto](https://destaca.site/sites-e-seo-no-porto/)
+- [Guia: quanto custa um site](https://destaca.site/guias/quanto-custa-um-site/)
+- [Guia: como aparecer no Google Maps](https://destaca.site/guias/como-aparecer-no-google-maps/)
+- [Guia: porque é que o meu site não aparece no Google](https://destaca.site/guias/porque-o-meu-site-nao-aparece-no-google/)
+- [Guia: WordPress, Wix ou site à medida](https://destaca.site/guias/wordpress-wix-ou-site-a-medida/)
+- [Guia: quanto custa o SEO](https://destaca.site/guias/quanto-custa-o-seo/)
+- [Guia: site ou só redes sociais](https://destaca.site/guias/site-ou-redes-sociais/)
+- [Guia: como escolher quem faz o teu site](https://destaca.site/guias/como-escolher-uma-empresa-de-sites/)
+- [English version](https://destaca.site/en/): the same page in English.
+- [Deutsche Version](https://destaca.site/de/): the home page in German.
+- [Versión en español](https://destaca.site/es/): the home page in Spanish.
+- [Informação legal](https://destaca.site/legal.html): privacidade, cookies, termos, Livro de Reclamações e resolução de litígios.
+
+Versão completa, com o texto de todas as páginas: https://destaca.site/llms-full.txt
+
+Última atualização: 2026-11-27
+
+# Texto completo das páginas
+
+## Criação de sites em Braga para empresas
+https://destaca.site/criacao-de-sites/
+
+Criação de sites à medida para empresas em Braga e em todo o país: design próprio, textos, versão para telemóvel e SEO de base. Desde 490 €, preço fechado.
+
+Quem chega ao teu site quer saber três coisas: o que fazes, onde estás e como te contacta. Desenhamos a página para responder a isso logo no primeiro ecrã e levar a pessoa a ligar, reservar ou pedir orçamento.
+Cada site é desenhado para o teu negócio, nunca um template igual ao do vizinho. Escrevemos os textos contigo, tratamos do domínio e do alojamento e deixamos tudo pronto para o Google.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Página profissional: desde 1090 €. Até seis páginas, blogue, várias línguas, SEO on-page completo, formulários e alojamento no 1.º ano.
+
+Perguntas frequentes:
+- Quanto custa um site para uma empresa em Braga? Uma página de apresentação custa 490 € (preço fechado, sem IVA), com design à medida, textos, versão para telemóvel, SEO de base e alojamento no primeiro ano. Um site com várias páginas, blogue e várias línguas custa desde 1090 €. O domínio é pago à parte, anualmente.
+- Quanto tempo demora a ficar online? Duas a três semanas depois de recebermos as fotografias e a informação do negócio. Os textos escrevemos nós.
+- Só trabalham com empresas de Braga? Não. Estamos em Braga e podemos reunir presencialmente na zona, mas fazemos sites para empresas de todo o país e de outros países europeus, com reuniões online.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+- Tenho de pagar uma mensalidade? Não. O primeiro ano de alojamento está incluído e, depois, a renovação é anual. O SEO mensal é opcional e não tem fidelização.
+
+## Melhoramento de sites: SEO e velocidade
+https://destaca.site/melhoramento-de-sites/
+
+Já tens site mas não apareces no Google? Corrigimos títulos, descrições, velocidade, versão para telemóvel e HTTPS, com relatório antes e depois. 290 €, preço fechado.
+
+Muitos sites estão bem desenhados mas cometem erros que o Google castiga: falta de título e descrição, páginas lentas, versão para telemóvel partida, imagens sem descrição ou ligação sem HTTPS.
+No Melhoramento pegamos no teu site atual, corrigimos estes pontos e mostramos-te a diferença num relatório antes e depois. Funciona com WordPress, Wix, sites feitos à mão e a maioria das plataformas.
+
+Preços (sem IVA):
+- Melhoramento: 290 €. Correção de títulos, descrições, velocidade, versão para telemóvel e HTTPS, com relatório antes e depois.
+
+Perguntas frequentes:
+- Funciona com o meu site em WordPress ou Wix? Sim. Trabalhamos com WordPress, Wix, Squarespace, sites feitos à mão e a maioria das plataformas. Só precisamos de acesso de administrador.
+- Quanto tempo demora? Normalmente menos de uma semana depois de termos acesso ao site. O site continua online durante o trabalho.
+- Vou aparecer em primeiro no Google? Ninguém pode garantir posições. O Melhoramento tira os erros que te estão a prejudicar; subir nas pesquisas leva normalmente três a seis meses, conforme a concorrência da tua área.
+- E se o site não tiver salvação? Dizemos-te logo na análise. Nesse caso compensa mais um site novo, e explicamos porquê antes de cobrares seja o que for.
+
+## SEO local em Braga e Google Maps
+https://destaca.site/seo-local/
+
+SEO local para empresas em Braga e em todo o país: Google Business Profile, Google Maps, pesquisas «perto de mim» e respostas com IA. Desde 90 € por mês, sem fidelização.
+
+Quando alguém pesquisa «canalizador em Braga» ou «restaurante perto de mim», o Google mostra primeiro o mapa com três negócios. Estar nesses três lugares vale mais do que qualquer anúncio.
+O SEO local junta a tua ficha no Google Maps, o teu site e a informação do negócio noutros sites, para o Google perceber onde estás e o que fazes. Agora também conta para o ChatGPT, o Gemini e as respostas com IA do Google.
+
+Preços (sem IVA):
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+- SEO Mensal: 190 €/mês. Tudo do Iniciante, auditoria inicial, SEO local, dois artigos por mês e relatório com posições.
+- SEO Mensal Profissional: 290 €/mês. Quatro artigos por mês, análise da concorrência, diretórios locais, pesquisa com IA e reunião mensal.
+
+Perguntas frequentes:
+- Quanto tempo até aparecer no Google Maps? As correções à ficha ficam visíveis em poucos dias. Subir no mapa e nas pesquisas leva normalmente três a seis meses, conforme a concorrência da tua área.
+- Tenho de ter um site? Ajuda muito, mas não é obrigatório para começar. O plano Iniciante trabalha sobretudo a ficha no Google Maps.
+- Há fidelização? Não. Os planos são mensais e podes cancelar quando quiseres, com efeito no mês seguinte.
+- Só fazem SEO local em Braga? Não. Estamos em Braga, mas fazemos SEO local para negócios de todo o país: o trabalho é feito para a zona onde estão os teus clientes.
+- Fazem SEO para aparecer no ChatGPT? Sim. Escrevemos respostas claras às perguntas dos teus clientes, acrescentamos dados estruturados e mantemos a informação do negócio igual em todo o lado. Está incluído no plano SEO Mensal Profissional.
+
+## Análise SEO ao teu site em segundos
+https://destaca.site/analise-seo/
+
+Escreve o endereço do teu site e vê em segundos 19 verificações de SEO: título, descrição, telemóvel, velocidade, HTTPS, sitemap e mais. Sem registo.
+
+A análise abre o teu site como o Google o abre e verifica 19 pontos que pesam nas pesquisas. Mostra-te como o teu resultado aparece no Google e, para cada problema, o que fazer para o corrigir.
+Não guardamos os endereços analisados. Se quiseres ajuda com o resultado, podes pedir-nos uma proposta logo a seguir.
+
+Perguntas frequentes:
+- A análise tem algum custo? Não. Escreves o endereço do teu site e vês o resultado na hora, sem registo e sem compromisso.
+- Guardam o endereço do meu site? Não. O endereço é usado só para abrir e analisar o site no momento.
+- A nota diz tudo sobre o meu SEO? Não. A análise vê os pontos técnicos da página principal. A concorrência, os links de outros sites e o Google Business Profile também contam, e esses vemos à mão num diagnóstico.
+- Tive uma nota baixa. E agora? Cada problema vem com a correção. Podes corrigir tu, pedir a quem fez o site ou pedir-nos o Melhoramento, por 290 €.
+
+## Sites para empresas de construção civil
+https://destaca.site/sites-para-construcao-civil/
+
+Sites para construtoras, empreiteiros, carpintarias e serralharias: obras feitas em destaque, pedidos de orçamento e SEO local. Desde 490 €, preço fechado.
+
+Antes de pedir orçamento, o cliente quer ver obras parecidas com a sua, perceber em que zona trabalhas e confiar que és uma empresa séria. Se o site não mostra isso, liga ao concorrente que mostra.
+Fazemos sites que põem as tuas obras à frente: fotografias grandes, o tipo de trabalho, a zona e um pedido de orçamento sempre à mão.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Página profissional: desde 1090 €. Até seis páginas, blogue, várias línguas, SEO on-page completo, formulários e alojamento no 1.º ano.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para uma empresa de construção? Uma página de apresentação custa 490 € (preço fechado, sem IVA). Se quiseres uma página por serviço ou uma galeria de obras maior, a Página profissional custa desde 1090 €.
+- Não tenho boas fotografias das obras. E agora? Ajudamos a escolher as melhores e a tratá-las. Para obras novas, dizemos-te como fotografar com o telemóvel para ficarem bem no site.
+- Posso acrescentar obras novas sozinho? Sim, se quiseres deixamos-te uma forma simples de o fazer. Também podemos ser nós a acrescentar, no plano de manutenção.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Sites para clínicas dentárias, fisioterapia e estética
+https://destaca.site/sites-para-clinicas/
+
+Sites para clínicas dentárias, de fisioterapia e centros de estética: tratamentos explicados, marcações fáceis e SEO local. Desde 490 €, preço fechado.
+
+O paciente compara clínicas no Google: lê as avaliações, vê os tratamentos, a equipa e se é fácil marcar. Um site claro e cuidado é muitas vezes o que decide.
+Fazemos sites que explicam cada tratamento em linguagem simples, mostram a equipa e o espaço e levam a pessoa a marcar por telefone, WhatsApp ou formulário.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Página profissional: desde 1090 €. Até seis páginas, blogue, várias línguas, SEO on-page completo, formulários e alojamento no 1.º ano.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para uma clínica? Uma página de apresentação custa 490 € (preço fechado, sem IVA). Para uma página por tratamento, blogue ou várias línguas, a Página profissional custa desde 1090 €.
+- Dá para ligar o site a um sistema de marcações? Sim. Se já usas um sistema de marcações online, pomos o botão ou a agenda no site. Se não usas, o formulário e o WhatsApp funcionam bem para começar.
+- Podem escrever os textos dos tratamentos? Sim. Escrevemos os textos a partir da tua informação e tu revês antes de publicarmos.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Sites para restaurantes, cafés e pastelarias
+https://destaca.site/sites-para-restaurantes/
+
+Sites para restaurantes, cafés e pastelarias: menu sempre atualizado, horário, reservas e Google Maps. Desde 490 €, preço fechado.
+
+Quem procura onde comer quer ver o menu, os preços, o horário e onde fica, em segundos. Um PDF do menu que não abre ou um horário desatualizado mandam a pessoa para o vizinho.
+Fazemos sites leves, pensados para o telemóvel, com o menu em texto (que o Google lê), fotografias que abrem o apetite e reservas ou encomendas a um toque.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Página profissional: desde 1090 €. Até seis páginas, blogue, várias línguas, SEO on-page completo, formulários e alojamento no 1.º ano.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para um restaurante? Uma página de apresentação custa 490 € (preço fechado, sem IVA), com menu, horário, mapa e reservas. Para várias línguas ou várias casas, a Página profissional custa desde 1090 €.
+- Consigo mudar o menu e os preços sozinho? Sim. Deixamos o menu fácil de atualizar, ou tratamos nós das alterações no plano de manutenção.
+- Vale a pena ter site se já estou no Instagram e no Google Maps? Sim. O site é o único sítio que é teu: junta o menu, as reservas e a informação certa, e ajuda a ficha do Google Maps a subir.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Sites para oficinas, mecânicos e stands
+https://destaca.site/sites-para-oficinas/
+
+Sites para oficinas, mecânicos e stands de automóveis: serviços, marcações e SEO local para apareceres a quem procura na tua zona. Desde 490 €.
+
+Quem tem o carro parado pesquisa «oficina perto de mim» e liga a uma das primeiras. Quem quer uma revisão ou um serviço especializado compara serviços, avaliações e preços.
+Fazemos sites que dizem logo que serviços fazes, que marcas trabalhas e onde estás, com o contacto sempre à mão e a ficha do Google Maps a puxar por ti.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Página profissional: desde 1090 €. Até seis páginas, blogue, várias línguas, SEO on-page completo, formulários e alojamento no 1.º ano.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para uma oficina? Uma página de apresentação custa 490 € (preço fechado, sem IVA). Para um stand com viaturas à venda ou várias páginas de serviços, a Página profissional custa desde 1090 €.
+- Dá para mostrar as viaturas que tenho à venda? Sim. Na Página profissional fazemos uma lista de viaturas com fotografias, preço e características, que podes atualizar.
+- As avaliações do Google aparecem no site? Podemos mostrar a tua nota e ligar às avaliações do Google, para quem visita o site ver o que dizem os teus clientes.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Sites para eletricistas, canalizadores e climatização
+https://destaca.site/sites-para-eletricistas-e-canalizadores/
+
+Sites para eletricistas, canalizadores, técnicos de climatização e serralheiros: urgências, orçamentos e SEO local para a tua zona. Desde 490 €.
+
+Quem tem uma urgência pesquisa no telemóvel e liga ao primeiro que lhe inspira confiança. Para uma instalação ou um ar condicionado, compara e pede orçamentos.
+Fazemos sites com o número sempre à vista, os serviços e as zonas onde trabalhas bem claros e um pedido de orçamento simples, para não perderes nenhuma chamada.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Página profissional: desde 1090 €. Até seis páginas, blogue, várias línguas, SEO on-page completo, formulários e alojamento no 1.º ano.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para um eletricista ou canalizador? Uma página de apresentação custa 490 € (preço fechado, sem IVA), com serviços, zonas, contacto e pedido de orçamento. O domínio é pago à parte, anualmente.
+- Trabalho em várias cidades. Consigo aparecer em todas? Sim, aos poucos. Começamos pela tua zona principal e pela ficha do Google Maps e, com a Página profissional ou o SEO mensal, acrescentamos páginas para outras cidades.
+- Preciso mesmo de site se tenho a ficha no Google? A ficha traz chamadas, mas o site dá-lhe força e é onde explicas os serviços e mostras trabalhos. As duas coisas juntas funcionam muito melhor.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Sites para contabilistas, advogados e seguros
+https://destaca.site/sites-para-contabilistas/
+
+Sites para gabinetes de contabilidade, escritórios de advogados e agências de seguros: serviços explicados, confiança e contacto fácil. Desde 490 €.
+
+Quem procura um contabilista, um advogado ou um seguro quer perceber se tratas do seu caso, quem é a equipa e como é o primeiro contacto. A confiança começa no site.
+Fazemos sites sóbrios e claros, com os serviços explicados sem jargão, a equipa apresentada e um contacto simples para marcar a primeira reunião.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Página profissional: desde 1090 €. Até seis páginas, blogue, várias línguas, SEO on-page completo, formulários e alojamento no 1.º ano.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para um gabinete de contabilidade? Uma página de apresentação custa 490 € (preço fechado, sem IVA). Com uma página por serviço e um blogue para artigos, a Página profissional custa desde 1090 €.
+- Os advogados têm regras de publicidade. O site cumpre? Sim. Fazemos um site informativo, sem promessas de resultados nem comparações, e tu revês todos os textos antes de publicarmos.
+- Vale a pena escrever artigos? Sim. Artigos sobre prazos e dúvidas frequentes trazem pesquisas novas todos os meses. Estão incluídos nos planos de SEO mensal.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Caso: site da NK Suspension, oficina de suspensões de motas
+https://destaca.site/casos/nk-suspension/
+
+Como é o site que fizemos para a NK Suspension, oficina de suspensões de motas: serviços por modalidade, antes e depois, competição e pedido de orçamento.
+
+### O negócio
+A NK Suspension faz revisão, preparação e afinação de forquetas e amortecedores de motas, para estrada, pista, enduro, motocross e moto4. É um serviço técnico, para pilotos que sabem o que querem e comparam antes de entregar a mota.
+### O que o site faz
+O site explica o serviço para cada modalidade e mostra o trabalho real da oficina, para quem chega perceber logo que está no sítio certo.
+
+- Serviços separados: preparação, afinação geométrica, revisão e peças.
+- Uma secção por modalidade (estrada, pista, enduro, motocross, moto4), com o que muda em cada uma.
+- O que acontece por dentro da suspensão: mola ao peso do piloto, revalvulação, afinação ao clique.
+- Antes e depois, trabalhos na oficina e presença em competição.
+- O processo explicado em quatro passos (pedido, receção, trabalho, entrega) e o pedido de orçamento sempre à mão.
+### Para o Google
+Título e descrição escritos para as pesquisas de quem procura «revisão de suspensões de motas» e «preparação de suspensões», dados estruturados do negócio e páginas legais completas.
+O site está online: ver o site da NK Suspension.
+
+## Caso: site da Fernando Pereira, construção civil na Póvoa de Varzim
+https://destaca.site/casos/fernando-pereira/
+
+O site que fizemos para a Fernando Pereira, empresa de construção civil da Póvoa de Varzim desde 1990: serviços, processo de obra e pedido de orçamento.
+
+### O negócio
+A Fernando Pereira é uma empresa de construção civil sediada na Póvoa de Varzim, a trabalhar desde 1990, com equipa própria e parceiros de arquitetura e engenharia. Faz remodelações, reabilitação, telhados, ampliações e pequenas obras, no Norte e Centro do país.
+### O que o site faz
+Numa área onde o cliente precisa de confiar antes de abrir a porta de casa, o site põe à frente a experiência e a forma de trabalhar.
+
+- A experiência logo no topo: desde 1990, equipa própria, parceiros técnicos e zonas onde trabalha.
+- Os serviços organizados por tipo de obra, da pequena reparação à obra grande.
+- Os valores da empresa (rigor, transparência, compromisso) em linguagem simples.
+- O processo do primeiro contacto à entrega da obra, em quatro passos.
+- Pedido de orçamento em destaque e a informação legal completa da empresa no rodapé.
+### Para o Google
+Título e descrição pensados para «construção civil na Póvoa de Varzim», dados estruturados da empresa e um site rápido, feito com Astro.
+O site está online: ver o site da Fernando Pereira.
+
+## Caso: site da Inforportáteis, assistência técnica em Famalicão
+https://destaca.site/casos/inforportateis/
+
+O site que fizemos para a Inforportáteis, loja e assistência técnica em Joane, Famalicão: reparações, marcações, loja online e avaliações do Google.
+
+### O negócio
+A Inforportáteis está em Joane, Vila Nova de Famalicão, desde 2009. Repara portáteis, computadores, telemóveis, tablets e televisões e vende equipamento novo e recondicionado.
+### O que o site faz
+Quem tem um equipamento avariado quer saber se reparam, quanto tempo demora e como entregar. O site responde a isso e leva a pessoa a ligar ou marcar.
+
+- Ligar, WhatsApp e marcar reparação logo no primeiro ecrã.
+- Os serviços de reparação explicados, do diagnóstico à entrega.
+- As avaliações do Google em destaque.
+- Ligação à loja online e aos produtos.
+- Morada, mapa e formulário de contacto.
+### Para o Google
+Título e descrição para as pesquisas locais («reparação de portáteis em Joane», «assistência técnica Famalicão»), dados estruturados de negócio local e uma página rápida em telemóvel.
+O site está online: ver o site da Inforportáteis.
+
+## Caso: site da Baton Rouge, centro de estética em Braga
+https://destaca.site/casos/baton-rouge/
+
+O site que fizemos para a Baton Rouge Estética, em Braga: tratamentos de corpo, rosto e depilação, equipa, galeria, avaliações e marcações, em português e inglês.
+
+### O negócio
+A Baton Rouge Estética é um espaço de beleza e bem-estar em Braga, com tratamentos como drenagem linfática pelo Método Renata França, LPG Endermologie, radiofrequência, laser díodo e tratamentos de pele.
+### O que o site faz
+Com muitos tratamentos diferentes, o importante era a cliente encontrar depressa o que procura e marcar.
+
+- Tratamentos organizados por corpo, rosto, depilação e maquilhagem, cada um explicado.
+- A equipa apresentada pelo nome, para a cliente saber quem a vai tratar.
+- O espaço, a galeria e as avaliações.
+- Marcações e contactos sempre à mão.
+- Versão em português e em inglês.
+### Para o Google
+Título e descrição com os tratamentos que as pessoas pesquisam em Braga, dados estruturados de centro de estética com horário e avaliações.
+O site está online: ver o site da Baton Rouge.
+
+## Caso: site da Pastelaria Ding Dong, em Braga
+https://destaca.site/casos/pastelaria-ding-dong/
+
+O site que fizemos para a Pastelaria Confeitaria Ding Dong, no C.C. Galécia em Braga: vitrine, encomendas de bolos, horário e contactos, em português e inglês.
+
+### O negócio
+A Ding Dong é uma pastelaria confeitaria familiar no Centro Comercial Galécia, em Braga, com pequeno-almoço desde as 7h30, pastéis de nata, croissants e bolos de aniversário por encomenda.
+### O que o site faz
+Numa pastelaria, o site tem duas funções: trazer as pessoas à casa e receber encomendas de bolos.
+
+- A vitrine: pequeno-almoço, pastéis de nata, croissants, bolos e bebidas.
+- Uma secção de encomendas para bolos de aniversário e festas.
+- Horário, morada e telefone bem visíveis, com ligar a um toque.
+- Perguntas frequentes e versão em português e inglês.
+### Para o Google
+Título e descrição para «pastelaria em Braga» e «bolos de aniversário em Braga», horário e perguntas frequentes nos dados estruturados e um site leve, pensado para o telemóvel.
+O site está online: ver o site da Pastelaria Ding Dong.
+
+## Casos: sites que fizemos
+https://destaca.site/casos/
+
+Sites que a Destaca fez e estão online: oficina de motas, construção civil, assistência técnica, centro de estética e pastelaria.
+
+## Criação de sites e SEO em Braga
+https://destaca.site/sites-e-seo-em-braga/
+
+Criação de sites e SEO local em Braga: sites à medida, Google Maps e Melhoramento de sites para empresas de Braga. Reuniões presenciais. Desde 490 €.
+
+Somos de Braga e é aqui que temos clientes como a Baton Rouge Estética e a Pastelaria Ding Dong. Conhecemos a cidade e a forma como as pessoas pesquisam serviços na zona, do centro a Nogueira, de Gualtar a Real.
+Podemos reunir no teu negócio, ver o espaço e tirar as dúvidas ao vivo. Depois tratamos de tudo: site, textos, domínio, Google Maps e Search Console.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Melhoramento: 290 €. Já tens site: corrigimos títulos, descrições, velocidade, telemóvel e HTTPS, com relatório antes e depois.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para uma empresa em Braga? Uma página de apresentação custa 490 € (preço fechado, sem IVA), com design à medida, textos, versão para telemóvel, SEO de base e alojamento no primeiro ano. Um site com várias páginas custa desde 1090 €. O domínio é pago à parte, anualmente.
+- Podemos reunir presencialmente? Sim. Estamos em Braga e reunimos no teu negócio ou num café, como preferires. Também fazemos reuniões online.
+- Quanto tempo até aparecer no Google em Braga? A página é indexada em poucos dias. Subir nas pesquisas leva normalmente três a seis meses, conforme a concorrência na tua área e na tua zona.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Criação de sites e SEO em Guimarães
+https://destaca.site/sites-e-seo-em-guimaraes/
+
+Criação de sites e SEO local para empresas de Guimarães: sites à medida, Google Maps e Melhoramento de sites. A 25 minutos de Braga. Desde 490 €.
+
+Guimarães tem muito comércio, restauração e indústria, e muitos negócios ainda dependem só do passa-palavra ou de uma página de Facebook. Quem procura um serviço na cidade escolhe entre os primeiros resultados do Google e do mapa.
+Fazemos sites claros e rápidos, com os textos escritos para as pesquisas da tua zona, e tratamos da ficha no Google Maps para apareceres a quem está perto.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Melhoramento: 290 €. Já tens site: corrigimos títulos, descrições, velocidade, telemóvel e HTTPS, com relatório antes e depois.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para uma empresa em Guimarães? Uma página de apresentação custa 490 € (preço fechado, sem IVA), com design à medida, textos, versão para telemóvel, SEO de base e alojamento no primeiro ano. Um site com várias páginas custa desde 1090 €. O domínio é pago à parte, anualmente.
+- Podemos reunir presencialmente? Sim. Estamos em Braga, a cerca de 25 minutos, e vamos a Guimarães reunir contigo. Também fazemos reuniões online.
+- Quanto tempo até aparecer no Google em Guimarães? A página é indexada em poucos dias. Subir nas pesquisas leva normalmente três a seis meses, conforme a concorrência na tua área e na tua zona.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Criação de sites e SEO em Vila Nova de Famalicão
+https://destaca.site/sites-e-seo-em-famalicao/
+
+Criação de sites e SEO local para empresas de Vila Nova de Famalicão: sites à medida, Google Maps e Melhoramento de sites. Desde 490 €.
+
+A Inforportáteis, em Joane, é um dos nossos clientes: fizemos o site da loja e assistência técnica, com reparações, marcações e avaliações do Google em destaque.
+Famalicão tem uma forte presença de indústria e serviços a empresas, além do comércio local. Para uns e outros, um site claro e uma ficha no Google bem feita são o primeiro contacto com o cliente.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Melhoramento: 290 €. Já tens site: corrigimos títulos, descrições, velocidade, telemóvel e HTTPS, com relatório antes e depois.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para uma empresa em Famalicão? Uma página de apresentação custa 490 € (preço fechado, sem IVA), com design à medida, textos, versão para telemóvel, SEO de base e alojamento no primeiro ano. Um site com várias páginas custa desde 1090 €. O domínio é pago à parte, anualmente.
+- Podemos reunir presencialmente? Sim. Estamos em Braga, perto de Famalicão, e reunimos contigo no teu negócio. Também fazemos reuniões online.
+- Quanto tempo até aparecer no Google em Famalicão? A página é indexada em poucos dias. Subir nas pesquisas leva normalmente três a seis meses, conforme a concorrência na tua área e na tua zona.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Criação de sites e SEO na Póvoa de Varzim
+https://destaca.site/sites-e-seo-na-povoa-de-varzim/
+
+Criação de sites e SEO local para empresas da Póvoa de Varzim e Vila do Conde: sites à medida, Google Maps e Melhoramento de sites. Desde 490 €.
+
+A Fernando Pereira, empresa de construção civil da Póvoa de Varzim desde 1990, é um dos nossos clientes. Fizemos-lhe um site que põe à frente a experiência, os serviços e o pedido de orçamento.
+Na Póvoa, muitos negócios vivem também do turismo e da época de verão. Um site rápido, em português e inglês se fizer sentido, e uma boa ficha no Google Maps ajudam a ser encontrado por quem está de passagem.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Melhoramento: 290 €. Já tens site: corrigimos títulos, descrições, velocidade, telemóvel e HTTPS, com relatório antes e depois.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para uma empresa em Póvoa de Varzim? Uma página de apresentação custa 490 € (preço fechado, sem IVA), com design à medida, textos, versão para telemóvel, SEO de base e alojamento no primeiro ano. Um site com várias páginas custa desde 1090 €. O domínio é pago à parte, anualmente.
+- Podemos reunir presencialmente? Sim. Vamos à Póvoa reunir contigo no teu negócio. Também fazemos reuniões online.
+- Quanto tempo até aparecer no Google em Póvoa de Varzim? A página é indexada em poucos dias. Subir nas pesquisas leva normalmente três a seis meses, conforme a concorrência na tua área e na tua zona.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Criação de sites e SEO em Barcelos
+https://destaca.site/sites-e-seo-em-barcelos/
+
+Criação de sites e SEO local para empresas de Barcelos: sites à medida, Google Maps e Melhoramento de sites. Perto de Braga, com reuniões presenciais. Desde 490 €.
+
+Barcelos tem muita indústria, comércio e serviços espalhados por um concelho grande. Para muitos negócios, os clientes vêm de várias freguesias e escolhem quem encontram primeiro no Google e no mapa.
+Estamos em Braga, perto de Barcelos. Fazemos sites claros e rápidos, com os textos escritos para as pesquisas da tua zona, e tratamos da ficha no Google Maps para apareceres a quem está perto.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Melhoramento: 290 €. Já tens site: corrigimos títulos, descrições, velocidade, telemóvel e HTTPS, com relatório antes e depois.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para uma empresa em Barcelos? Uma página de apresentação custa 490 € (preço fechado, sem IVA), com design à medida, textos, versão para telemóvel, SEO de base e alojamento no primeiro ano. Um site com várias páginas custa desde 1090 €. O domínio é pago à parte, anualmente.
+- Podemos reunir presencialmente? Sim. Estamos em Braga, perto de Barcelos, e vamos reunir contigo no teu negócio. Também fazemos reuniões online.
+- Quanto tempo até aparecer no Google em Barcelos? A página é indexada em poucos dias. Subir nas pesquisas leva normalmente três a seis meses, conforme a concorrência na tua área e na tua zona.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Criação de sites e SEO em Viana do Castelo
+https://destaca.site/sites-e-seo-em-viana-do-castelo/
+
+Criação de sites e SEO local para empresas de Viana do Castelo: sites à medida, Google Maps e Melhoramento de sites, com reuniões presenciais ou online. Desde 490 €.
+
+Em Viana do Castelo, muitos negócios vivem do comércio local e também do turismo, da praia e da serra. Quem está de passagem pesquisa no telemóvel e escolhe entre os primeiros resultados do Google e do mapa.
+Fazemos sites rápidos, em português e em inglês se fizer sentido, com os textos escritos para as pesquisas da tua zona, e uma ficha no Google Maps completa para seres encontrado por quem está perto.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Melhoramento: 290 €. Já tens site: corrigimos títulos, descrições, velocidade, telemóvel e HTTPS, com relatório antes e depois.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para uma empresa em Viana do Castelo? Uma página de apresentação custa 490 € (preço fechado, sem IVA), com design à medida, textos, versão para telemóvel, SEO de base e alojamento no primeiro ano. Um site com várias páginas custa desde 1090 €. O domínio é pago à parte, anualmente.
+- Podemos reunir presencialmente? Sim. Estamos em Braga e vamos a Viana do Castelo reunir contigo. Também fazemos reuniões online.
+- Quanto tempo até aparecer no Google em Viana do Castelo? A página é indexada em poucos dias. Subir nas pesquisas leva normalmente três a seis meses, conforme a concorrência na tua área e na tua zona.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Criação de sites e SEO no Porto
+https://destaca.site/sites-e-seo-no-porto/
+
+Criação de sites e SEO local para pequenas empresas do Porto: sites à medida, Google Maps e Melhoramento de sites, a preço fechado. Reuniões online ou presenciais. Desde 490 €.
+
+No Porto há muitos negócios a disputar as mesmas pesquisas, por isso não basta ter um site: é preciso que cada página responda ao que o cliente procura, no bairro ou na zona certa, e que a ficha do Google esteja completa.
+Somos uma agência pequena de Braga, a menos de uma hora do Porto. Trabalhamos com preço fechado, o domínio fica em teu nome e falas sempre com quem faz o site.
+
+Preços (sem IVA):
+- Página de apresentação: 490 €. Design à medida numa página, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no 1.º ano.
+- Melhoramento: 290 €. Já tens site: corrigimos títulos, descrições, velocidade, telemóvel e HTTPS, com relatório antes e depois.
+- SEO Mensal Iniciante: 90 €/mês. Google Business Profile otimizado, duas publicações por mês, monitorização técnica e relatório mensal.
+
+Perguntas frequentes:
+- Quanto custa um site para uma empresa em Porto? Uma página de apresentação custa 490 € (preço fechado, sem IVA), com design à medida, textos, versão para telemóvel, SEO de base e alojamento no primeiro ano. Um site com várias páginas custa desde 1090 €. O domínio é pago à parte, anualmente.
+- Podemos reunir presencialmente? Sim. Estamos em Braga, a menos de uma hora do Porto, e podemos reunir no teu negócio. A maior parte das reuniões também pode ser feita online.
+- Quanto tempo até aparecer no Google em Porto? A página é indexada em poucos dias. Subir nas pesquisas leva normalmente três a seis meses, conforme a concorrência na tua área e na tua zona.
+- O domínio e o site ficam meus? Sim. O domínio é registado em teu nome e tens acesso a tudo. Se um dia quiseres mudar de empresa, entregamos os ficheiros sem custos.
+
+## Quanto custa um site em Portugal em 2026?
+https://destaca.site/guias/quanto-custa-um-site/
+
+Quanto custa fazer um site para uma empresa em Portugal: construtores como Wix, freelancers e agências, domínio, alojamento e o que deve estar incluído no preço.
+
+### A resposta curta
+Depende de quem o faz e do que precisas. Para uma pequena empresa, os valores que se encontram no mercado português andam, de forma indicativa, por estas ordens de grandeza:
+Opção | Custo típico | Para quem |
+
+Fazer tu, num construtor (Wix, Squarespace…) | Uma assinatura mensal, muitas vezes entre 10 e 30 € por mês | Quem tem tempo e jeito para fazer e manter |
+
+Freelancer | Algumas centenas de euros a pouco mais de mil, num site simples | Sites simples, com orçamento curto |
+
+Agência | Desde perto de mil euros a vários milhares | Quem quer design, textos e SEO tratados por alguém |
+
+Loja online | Normalmente mais do que um site de apresentação | Quem vende produtos pela internet |
+
+São valores de referência para te orientares: cada proposta depende do número de páginas, de quem escreve os textos e do que fica incluído.
+### Os custos que se esquecem
+- Domínio (o-teu-site.pt): pago todos os anos. Um domínio .pt ou .com costuma custar dezenas de euros por ano, não centenas.
+- Alojamento: também anual ou mensal. Nalguns orçamentos o primeiro ano vem incluído e depois passa a ser pago.
+- Alterações: mudar um texto, um preço ou uma fotografia pode ser cobrado à parte.
+- Textos e fotografias: muitos orçamentos não incluem os textos. Se fores tu a escrever, conta com esse tempo.
+- IVA: confirma se o preço é com ou sem IVA.
+### O que deve estar incluído
+Num site de apresentação para uma empresa, pergunta sempre se estão incluídos:
+
+- Versão para telemóvel (é de onde vem a maioria das visitas).
+- Título e descrição para o Google em cada página, sitemap e ligação ao Google Search Console.
+- HTTPS (o cadeado no browser).
+- Política de privacidade, cookies e ligação ao Livro de Reclamações Eletrónico, que a lei exige.
+- O domínio registado em teu nome e acesso a tudo.
+### Barato pode sair caro?
+Um site barato que não aparece no Google, que não abre bem no telemóvel ou que fica preso a quem o fez acaba por custar mais: perdes clientes e, mais tarde, pagas outro site. O mais importante não é o preço mais baixo, é saber exatamente o que estás a comprar.
+### Os nossos preços
+Na Destaca, uma página de apresentação custa 490 € (preço fechado, sem IVA), com design à medida, textos, versão para telemóvel, SEO de base, Google Business Profile e alojamento no primeiro ano. Um site com várias páginas, blogue e várias línguas custa desde 1090 €. Se já tens site, o Melhoramento custa 290 €. O domínio é pago à parte, anualmente.
+Vê o que está incluído em Criação de sites.
+
+## Como aparecer no Google Maps: guia passo a passo
+https://destaca.site/guias/como-aparecer-no-google-maps/
+
+Como pôr a tua empresa no Google Maps: criar o Google Business Profile, verificar, escolher a categoria certa, fotografias, avaliações e o que faz subir no mapa.
+
+### Porque importa
+Quando alguém pesquisa um serviço com uma zona («canalizador em Braga») ou «perto de mim», o Google mostra muitas vezes um mapa com alguns negócios antes dos resultados normais. Esse mapa vem do Google Business Profile, a ficha gratuita da tua empresa no Google.
+### 1. Criar a ficha
+- Vai a google.com/business com uma conta Google (de preferência da empresa, não pessoal).
+- Escreve o nome do negócio exatamente como o usas na rua e nas faturas, sem acrescentar palavras-chave.
+- Escolhe a categoria principal mais precisa possível (por exemplo «Clínica dentária» e não só «Clínica»). É um dos fatores que mais pesa.
+- Indica a morada, se recebes clientes no local, ou a área de serviço, se vais a casa dos clientes. Podes esconder a morada se não atendes no local.
+- Junta o telefone e o site.
+### 2. Verificar
+O Google tem de confirmar que o negócio existe. Os métodos variam: vídeo do local, telefone, email ou carta. Até estar verificada, a ficha não aparece ou aparece limitada. Se o Google pedir vídeo, mostra a placa ou a fachada, o espaço e algo que prove que é teu (por exemplo, as chaves a abrir a porta).
+### 3. Completar tudo
+- Horário, incluindo feriados.
+- Serviços ou produtos, com descrição.
+- Fotografias reais: fachada, interior, equipa e trabalhos. Fichas com fotografias costumam ter mais interação.
+- A descrição do negócio, em linguagem simples.
+- Atributos (acessibilidade, estacionamento, pagamentos).
+### 4. O que faz subir no mapa
+O Google ordena o mapa sobretudo pela relevância (a ficha corresponde à pesquisa?), pela distância a quem pesquisa e pela proeminência (quão conhecido e bem avaliado é o negócio). Na prática:
+
+- Pede avaliações aos clientes satisfeitos e responde a todas, boas e más.
+- Mantém o nome, a morada e o telefone iguais na ficha, no site e noutros diretórios.
+- Tem um site com o mesmo nome, morada e serviços, ligado à ficha.
+- Publica novidades e fotografias de vez em quando.
+### Erros comuns
+- Pôr palavras-chave no nome («Canalizador Braga Urgente 24h»): é contra as regras do Google e pode levar à suspensão da ficha.
+- Duas fichas para o mesmo negócio.
+- Horário desatualizado, que gera avaliações negativas.
+- Usar a morada de casa sem a esconder, quando não recebes clientes lá.
+Tratamos da ficha por ti no plano SEO local, desde 90 € por mês, sem fidelização.
+
+## Porque é que o meu site não aparece no Google?
+https://destaca.site/guias/porque-o-meu-site-nao-aparece-no-google/
+
+As razões mais comuns para um site não aparecer no Google: não está indexado, noindex, robots.txt, conteúdo fraco, lentidão, concorrência ou site pirateado. E como confirmar cada uma.
+
+### Primeiro: o Google conhece o site?
+Escreve no Google site:o-teu-site.pt (com o teu endereço). Se não aparece nenhum resultado, o Google ainda não indexou o site. Se aparecem páginas, o site está indexado e o problema é de posição, não de existência.
+### Se não aparece nenhum resultado
+- O site é novo. Pode levar dias ou semanas. Adiciona o site ao Google Search Console, submete o sitemap e pede a indexação da página inicial.
+- O site tem «noindex». É uma instrução que diz ao Google para não mostrar a página. Acontece muito em WordPress, com a opção «Desencorajar os motores de pesquisa» ligada.
+- O robots.txt bloqueia o Google. Abre o-teu-site.pt/robots.txt e procura «Disallow: /».
+- O site dá erro ou não abre para o Google (servidor em baixo, redirecionamentos errados).
+### Se aparece, mas muito abaixo
+- Título e descrição fracos. O título de cada página deve dizer o que fazes e onde («Canalizador em Braga | Nome»).
+- Pouco conteúdo. Uma página com duas frases não dá ao Google motivos para te mostrar. Explica os serviços, a zona e responde às perguntas dos clientes.
+- Lento ou mau no telemóvel. O Google usa a versão para telemóvel para avaliar o site.
+- Sem ficha no Google Maps ou com informação diferente da do site.
+- Concorrência. Em pesquisas muito disputadas, os sites mais antigos e com mais links de outros sites estão à frente. Começa por pesquisas mais específicas (serviço + cidade).
+### Se desapareceu de repente
+Se o site aparecia e deixou de aparecer, verifica se foi pirateado. Um caso comum: código inserido por terceiros com links escondidos para casinos ou farmácias, que às vezes até aparece como texto no topo da página. O Google pode penalizar ou marcar o site como perigoso.
+Abre o site em modo anónimo e no telemóvel, procura texto estranho, e vê no Search Console a secção «Segurança e ações manuais». Se encontrares algo, remove o código, atualiza tudo (plugins incluídos) e muda as palavras-passe.
+### Confirma em segundos
+A nossa análise SEO verifica 19 destes pontos de uma vez: se a página responde, se pode ser indexada, título, descrição, telemóvel, velocidade, sitemap, robots.txt e mais. Para cada problema mostra o que fazer.
+
+## WordPress, Wix ou site à medida: qual escolher?
+https://destaca.site/guias/wordpress-wix-ou-site-a-medida/
+
+Comparação honesta entre Wix, WordPress e um site à medida para uma pequena empresa: custos, manutenção, velocidade, SEO e quem fica com o site.
+
+### Wix, Squarespace e outros construtores
+Fazes o site tu, a partir de um modelo, e pagas uma assinatura.
+
+- Bom: começas depressa, sem programar, e o alojamento está incluído.
+- Menos bom: pagas enquanto o site existir, o site fica na plataforma (mudar mais tarde é refazer), e o resultado depende do tempo e do jeito de quem faz.
+- Para quem: quem quer começar já, com pouco orçamento, e tem tempo para tratar disso.
+### WordPress
+O sistema mais usado do mundo para sites. Instalas num alojamento e escolhes um tema e plugins.
+
+- Bom: muito flexível, tens tudo o que precisas em plugins e consegues editar os textos sozinho.
+- Menos bom: precisa de atualizações regulares (tema, plugins e o próprio WordPress). Um WordPress esquecido é dos alvos mais comuns de pirataria, e muitos plugins tornam o site lento.
+- Para quem: quem precisa de editar muito conteúdo (blogue, muitas páginas) e tem quem faça a manutenção.
+### Site à medida
+O site é desenhado e programado para o teu negócio.
+
+- Bom: design próprio, rápido (só tem o código de que precisa), poucas peças para atualizar e menos portas para ataques.
+- Menos bom: para alterações maiores precisas de quem o fez, e o custo inicial é normalmente maior do que fazer tu num construtor.
+- Para quem: quem quer um site que se destaque, rápido e sem preocupações de manutenção.
+### Em resumo
+| Construtor | WordPress | À medida |
+
+Começar | Rápido, fazes tu | Precisa de configuração | Feito por quem contratas |
+
+Custo | Assinatura mensal | Alojamento, tema, plugins e manutenção | Preço inicial, depois alojamento |
+
+Manutenção | Da plataforma | Frequente | Pouca |
+
+Velocidade | Variável | Depende dos plugins | Normalmente a melhor |
+
+Mudar de empresa | Difícil | Fácil | Fácil, se os ficheiros forem teus |
+
+Qualquer uma das três pode aparecer bem no Google. O que faz a diferença é o conteúdo, o título e a descrição de cada página, a velocidade e o Google Maps.
+Fazemos sites à medida desde 490 €, com o domínio em teu nome e os ficheiros entregues se mudares de empresa. Se já tens WordPress ou Wix, o Melhoramento corrige o que está a falhar.
+
+## Quanto custa o SEO em Portugal? Preços e o que inclui
+https://destaca.site/guias/quanto-custa-o-seo/
+
+Quanto custa o SEO para uma pequena empresa em Portugal: avenças mensais, o que deve estar incluído, quanto tempo demora a dar resultados e os sinais de uma má proposta.
+
+### A resposta curta
+O SEO para pequenas empresas é quase sempre vendido como uma avença mensal, porque o trabalho é contínuo: o Google muda, a concorrência mexe-se e é preciso criar conteúdo e acompanhar resultados. O valor depende sobretudo de três coisas:
+
+- Concorrência: aparecer em «canalizador em Barcelos» exige menos trabalho do que em «advogado em Lisboa».
+- Âmbito: só a ficha do Google Maps, ou também artigos, páginas novas e correções técnicas no site.
+- Zona: uma cidade, um distrito ou o país inteiro.
+Há também trabalhos pontuais, pagos uma vez: uma auditoria, a correção técnica de um site ou a criação da ficha no Google.
+### O que deve estar incluído
+Numa avença de SEO para uma empresa local, pergunta se estão incluídos:
+
+- A ficha do Google Business Profile completa e atualizada, com publicações regulares.
+- Correções técnicas no site: títulos, descrições, velocidade, telemóvel e dados estruturados.
+- Conteúdo novo: páginas de serviços ou artigos que respondam ao que os teus clientes pesquisam.
+- Presença em diretórios locais, com o nome, a morada e o telefone sempre iguais.
+- Um relatório mensal que mostre o que foi feito e o que mudou: posições, visitas, chamadas e pedidos.
+### Quanto tempo até ver resultados
+O SEO não é imediato. As correções técnicas e a ficha no Google costumam notar-se nas primeiras semanas, mas subir de forma consistente nas pesquisas leva normalmente três a seis meses, conforme a concorrência. Desconfia de quem promete resultados em dias.
+### Sinais de uma má proposta
+- Garantia do primeiro lugar no Google. Ninguém controla o Google; quem garante isto está a arriscar o teu site.
+- Fidelização longa sem saberes o que é feito em cada mês.
+- Relatórios só com números de vaidade (impressões, «visibilidade») e nada sobre chamadas ou pedidos.
+- Compra de links em massa ou textos copiados: podem dar subidas rápidas e penalizações a seguir.
+- Contas em nome da agência: a ficha do Google, o Search Console e o domínio devem estar em teu nome.
+### SEO e respostas com IA
+Cada vez mais pessoas perguntam ao ChatGPT, ao Gemini ou ao Perplexity que empresa devem contratar. Estas ferramentas usam o que encontram na internet: o teu site, a ficha do Google, as avaliações e as menções noutros sites. Hoje, um bom trabalho de SEO inclui deixar essa informação clara, completa e igual em todo o lado.
+### Os nossos preços
+Na Destaca, o SEO mensal custa 90 € (Iniciante), 190 € (SEO Mensal) ou 290 € (Profissional) por mês, sem IVA e sem fidelização. Todos incluem relatório mensal. Se o site tiver problemas técnicos, o Melhoramento custa 290 €, pago uma vez.
+Vê o que inclui cada plano em SEO local e Google Maps.
+
+## Preciso de site ou chegam as redes sociais?
+https://destaca.site/guias/site-ou-redes-sociais/
+
+Site ou só Instagram e Facebook? O que um site faz por uma pequena empresa que as redes sociais não fazem: Google, confiança, contactos e controlo sobre o que é teu.
+
+### A resposta curta
+As redes sociais são ótimas para manter clientes e mostrar o dia a dia. Um site é melhor para ser encontrado por quem ainda não te conhece e está a procurar o teu serviço no Google. Para a maioria das pequenas empresas, o ideal é ter os dois, cada um com o seu papel.
+### O que um site faz que as redes não fazem
+- Aparece no Google quando alguém pesquisa o teu serviço e a tua zona. Um perfil de Instagram raramente aparece nessas pesquisas.
+- Dá confiança. Muita gente procura a empresa no Google antes de ligar, e um site com serviços, preços e contactos claros ajuda a decidir.
+- É teu. Nas redes, as regras, o alcance e até a conta dependem da plataforma. O domínio e o site ficam em teu nome.
+- Responde às perguntas antes do contacto: o que fazes, onde, quanto custa e como marcar.
+- É lido pelas ferramentas de IA, como o ChatGPT, quando alguém pede uma recomendação.
+### O que as redes fazem melhor
+- Mostrar trabalhos recentes, bastidores e novidades com frequência.
+- Manter contacto com quem já é cliente.
+- Responder depressa por mensagem.
+Por isso não se trata de escolher um ou outro: o site é a base, e as redes levam pessoas até ele.
+### Quando podes ficar só com redes sociais
+Se os teus clientes chegam sobretudo por passa-palavra, se já tens a agenda cheia ou se estás a testar uma ideia, as redes e uma boa ficha no Google Maps podem chegar para começar. Quando quiseres crescer e apanhar quem pesquisa no Google, o site torna-se necessário.
+### O mínimo que recomendamos
+- Uma ficha completa no Google Maps.
+- Uma página de apresentação com os serviços, a zona, os contactos e as avaliações.
+- As redes sociais ligadas ao site, e o site ligado às redes.
+Uma página de apresentação feita pela Destaca custa 490 €, com textos, versão para telemóvel e ficha do Google incluídos. Vê Criação de sites.
+
+## Como escolher uma empresa para fazer o teu site
+https://destaca.site/guias/como-escolher-uma-empresa-de-sites/
+
+Como escolher uma agência ou freelancer para fazer o site da tua empresa: as perguntas a fazer, o que deve estar no orçamento, a quem fica o domínio e os sinais de alerta.
+
+### 1. Vê trabalhos reais
+Pede exemplos de sites já feitos e abre-os no telemóvel. Repara se abrem depressa, se se percebe logo o que a empresa faz e se é fácil ligar ou pedir orçamento. Pesquisa essas empresas no Google: aparecem?
+### 2. Pergunta o que está incluído
+- Os textos são escritos por eles ou por ti?
+- O site está preparado para telemóvel e para o Google (títulos, descrições, sitemap, Search Console)?
+- A ficha do Google Business Profile está incluída?
+- O alojamento está incluído? Durante quanto tempo, e quanto custa depois?
+- As alterações depois da entrega são pagas à parte?
+- O preço tem IVA incluído?
+### 3. A quem fica o site
+Este é o ponto mais esquecido. Confirma por escrito que:
+
+- O domínio é registado em teu nome.
+- Tens acesso ao alojamento, ao Google Search Console e à ficha do Google.
+- Se mudares de empresa, recebes os ficheiros do site.
+Sem isto, mudar de fornecedor pode obrigar a começar do zero.
+### 4. Sinais de alerta
+- Promessas de primeiro lugar no Google.
+- Preço muito abaixo do mercado sem explicar o que fica de fora.
+- Contratos longos de manutenção obrigatória.
+- Nenhum exemplo de trabalho que possas abrir.
+- O domínio registado em nome de quem faz o site.
+### 5. Compara propostas pelo que entregam
+Duas propostas com preços diferentes podem não estar a vender a mesma coisa. Põe lado a lado o número de páginas, os textos, o SEO, a ficha do Google, o alojamento, as alterações e o prazo. Só depois compara o preço.
+Na Destaca, o domínio fica em teu nome, os ficheiros são teus e o preço é fechado: 490 € por uma página de apresentação, sem IVA. Vê os casos e abre os sites no teu telemóvel.
+
+## Guias de sites e SEO para pequenas empresas
+https://destaca.site/guias/
+
+Guias práticos sobre sites e SEO para pequenas empresas: quanto custa um site e o SEO, como aparecer no Google Maps, site ou redes sociais e como escolher quem faz o teu site.
