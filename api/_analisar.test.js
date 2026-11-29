@@ -19,3 +19,19 @@ assert.strictEqual(bad.checks.find((c) => c.id === 'index').status, 'erro');
 assert.ok(r.title.startsWith('Padaria Aurora') && r.desc.startsWith('Pão de massa-mãe'));
 assert.strictEqual(bad.title, '');
 console.log('ok', r.score, bad.score);
+
+// full report checks
+const { analyseExtra, summary } = require('./analisar.js');
+const hdrs = new Headers({ 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'br', 'strict-transport-security': 'max-age=1' });
+const pr = { http: { status: 200, url: 'https://x.pt/' }, other: { status: 200, url: 'https://x.pt/' }, missing: { status: 404, url: 'https://x.pt/nada' }, llms: true, alt: 'www.x.pt' };
+const ex = analyseExtra({ url: new URL('https://x.pt/'), status: 200, headers: hdrs, text: good }, 'User-agent: *\nAllow: /\nSitemap: https://x.pt/sitemap.xml', '<urlset><url><loc>https://x.pt/</loc></url></urlset>', pr, 2026);
+assert.ok(ex.length >= 40, String(ex.length));
+assert.strictEqual(ex.find((c) => c.id === 'robots-block').status, 'ok');
+assert.strictEqual(ex.find((c) => c.id === 'compress').status, 'ok');
+const blockedAll = analyseExtra({ url: new URL('https://x.pt/'), status: 200, headers: hdrs, text: good }, 'User-agent: *\nDisallow: /', null, { ...pr, missing: { status: 200, url: 'x' } }, 2026);
+assert.strictEqual(blockedAll.find((c) => c.id === 'robots-block').status, 'erro');
+assert.strictEqual(blockedAll.find((c) => c.id === 'ai-bots').status, 'ok'); // * blocks everyone, but no AI bot is named
+assert.strictEqual(blockedAll.find((c) => c.id === '404').status, 'erro');
+const s = summary(blockedAll);
+assert.ok(s.total === blockedAll.length && s.problems > 0 && s.cats.tecnico > 0);
+console.log('extra ok', ex.length, s.problems);

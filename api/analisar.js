@@ -147,7 +147,12 @@ async function get(url, maxBytes = MAX_BYTES) {
         if (size > maxBytes) { await reader.cancel(); break; }
         chunks.push(value);
       }
-      return { url: u, status: res.status, ms, size, headers: res.headers, text: Buffer.concat(chunks).toString('utf8') };
+      const buf = Buffer.concat(chunks);
+      // older sites are often ISO-8859-1/Windows-1252: read the charset from the header or the <meta>, default UTF-8
+      const cs = ((res.headers.get('content-type') || '').match(/charset=["']?([\w-]+)/i) || buf.subarray(0, 4096).toString('latin1').match(/<meta[^>]+charset=["']?([\w-]+)/i) || [])[1];
+      let text;
+      try { text = new TextDecoder(cs || 'utf-8').decode(buf); } catch { text = buf.toString('utf8'); }
+      return { url: u, status: res.status, ms, size, headers: res.headers, text };
     }
     throw new Known('redirects');
   } finally { clearTimeout(timer); }
@@ -221,9 +226,179 @@ async function robotsAndSitemap(origin) {
   const robots = await fetchFile(new URL('/robots.txt', origin).href);
   const declared = robots && (robots.match(/^\s*sitemap:\s*(\S+)/im) || [])[1];
   for (const s of [declared, '/sitemap.xml', '/sitemap_index.xml'].filter(Boolean)) {
-    if (await fetchFile(new URL(s, origin).href)) return [!!robots, true];
+    const sitemap = await fetchFile(new URL(s, origin).href);
+    if (sitemap) return { robots, sitemap };
   }
-  return [!!robots, false];
+  return { robots, sitemap: null };
+}
+
+// Extra requests for the full report: http -> https, www vs no-www, a missing page, llms.txt
+async function probes(u) {
+  const alt = u.hostname.startsWith('www.') ? u.hostname.slice(4) : 'www.' + u.hostname;
+  const status = async (href) => { try { const r = await get(href, 64 * 1024); return { status: r.status, url: r.url.href }; } catch { return null; } };
+  const [http, other, missing, llms] = await Promise.all([
+    status(`http://${u.hostname}/`),
+    status(`${u.protocol}//${alt}/`),
+    status(new URL('/destaca-pagina-teste-' + Date.now().toString(36), u).href),
+    fetchFile(new URL('/llms.txt', u).href),
+  ]);
+  return { http, other, missing, llms: !!llms, alt };
+}
+
+// robots.txt rules per user agent (simplified: a group is consecutive user-agent lines plus their rules)
+function robotsBlocks(robots) {
+  const blocked = new Set(); let agents = [], inRules = false;
+  for (const raw of (robots || '').split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, '').trim(); if (!line) continue;
+    const [k, ...v] = line.split(':'); const key = k.trim().toLowerCase(), val = v.join(':').trim();
+    if (key === 'user-agent') { if (inRules) { agents = []; inRules = false; } agents.push(val.toLowerCase()); }
+    else { inRules = true; if (key === 'disallow' && val === '/') agents.forEach((a) => blocked.add(a)); }
+  }
+  return blocked;
+}
+
+const CATS = ['tecnico', 'conteudo', 'velocidade', 'seguranca', 'local', 'conversao', 'ia'];
+// The checks behind the full report (Portuguese only: the report is written by us for the client)
+function analyseExtra(page, robots, sitemap, pr, year = new Date().getFullYear()) {
+  const html = page.text, hd = page.headers;
+  const head = (html.match(/<head[\s\S]*?<\/head>/i) || [html])[0];
+  const metas = head.match(/<meta\b[^>]*>/gi) || [];
+  const links = head.match(/<link\b[^>]*>/gi) || [];
+  const meta = (key, val) => metas.find((m) => (pick(m, key) || '').toLowerCase() === val);
+  const hasRel = (rel) => links.some((l) => (pick(l, 'rel') || '').toLowerCase().split(/\s+/).includes(rel));
+  const body = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+  const text = decode(body.replace(/<[^>]+>/g, ' '));
+  const anchors = body.match(/<a\b[^>]*>[\s\S]*?<\/a>/gi) || [];
+  const hrefs = anchors.map((a) => decode(pick(a, 'href') || ''));
+  const imgs = body.match(/<img\b[^>]*>/gi) || [];
+  const scripts = html.match(/<script\b[^>]*>/gi) || [];
+  const https = page.url.protocol === 'https:';
+  const host = page.url.hostname.replace(/^www\./, '');
+  const has = (re) => hrefs.some((h) => re.test(h));
+  const out = [];
+  const x = (cat, id, label, ok, detail, fix) => out.push({ cat, id, label, status: ok === true ? 'ok' : ok === 'warn' ? 'aviso' : 'erro', detail, fix: ok === true ? '' : fix });
+
+  // structured data, parsed
+  let ldBad = 0, ldText = ''; const types = new Set();
+  for (const s of html.match(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi) || []) {
+    try {
+      const j = JSON.parse(s.replace(/^<script[^>]*>|<\/script>$/gi, '')); ldText += JSON.stringify(j);
+      const walk = (o) => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { [].concat(o['@type'] || []).forEach((t) => types.add(String(t))); Object.values(o).forEach(walk); } };
+      walk(j);
+    } catch { ldBad++; }
+  }
+  const bizType = [...types].find((t) => /Organization|Business|Service|Store|Restaurant|Clinic|Dentist|Physician|Hotel|Shop|Agency|Contractor|Electrician|Plumber|AutoRepair|Accounting|Salon|Bakery|Cafe|Attorney/i.test(t));
+
+  // --- Técnico
+  x('tecnico', 'doctype', 'Declaração DOCTYPE', /^\s*(<!--[\s\S]*?-->\s*)*<!doctype html/i.test(html), 'Indica ao browser que a página é HTML moderno.', 'Começar o ficheiro com <!doctype html>.');
+  const charset = metas.some((m) => /charset/i.test(m)) || /charset=/i.test(hd.get('content-type') || '');
+  x('tecnico', 'charset', 'Codificação de caracteres', charset, charset ? 'Codificação declarada.' : 'Sem codificação declarada: acentos podem aparecer trocados.', 'Adicionar <meta charset="utf-8"> no início do <head>.');
+  const canonHref = decode(pick(links.find((l) => /rel=["']?canonical/i.test(l)) || '', 'href') || '');
+  let canonOk = !canonHref ? false : true;
+  try { if (canonHref) { const cu = new URL(canonHref, page.url); canonOk = cu.hostname.replace(/^www\./, '') === host && (cu.protocol === 'https:' || !https); } } catch { canonOk = false; }
+  x('tecnico', 'canonical-ok', 'Canonical aponta para o próprio site', canonOk ? true : 'warn', canonHref ? `Canonical: ${canonHref.slice(0, 80)}` : 'Sem canonical.', 'O canonical deve apontar para o endereço https do próprio site.');
+  const http2s = !https ? false : pr.http ? /^https:/.test(pr.http.url) : 'warn';
+  x('tecnico', 'redirect-https', 'Redireciona http para https', http2s, pr.http ? `http:// termina em ${pr.http.url.slice(0, 60)}` : 'Não foi possível testar o http://.', 'Redirecionar permanentemente (301) todo o http:// para https://.');
+  const wwwOk = !pr.other ? 'warn' : new URL(pr.other.url).hostname === page.url.hostname ? true : 'warn';
+  x('tecnico', 'www', 'www e sem www juntos', wwwOk, !pr.other ? `${pr.alt} não abre.` : wwwOk === true ? `${pr.alt} redireciona para ${page.url.hostname}.` : `${pr.alt} abre sem redirecionar: o Google vê dois sites iguais.`, `Fazer ${pr.alt} redirecionar (301) para ${page.url.hostname}.`);
+  const soft404 = pr.missing && pr.missing.status === 200;
+  x('tecnico', '404', 'Páginas inexistentes dão erro 404', pr.missing ? !soft404 : 'warn', pr.missing ? `Uma página inventada respondeu ${pr.missing.status}.` : 'Não foi possível testar.', 'Páginas que não existem devem responder 404, senão o Google indexa páginas vazias.');
+  const blocked = robotsBlocks(robots);
+  x('tecnico', 'robots-block', 'robots.txt não bloqueia o site', !blocked.has('*'), blocked.has('*') ? 'O robots.txt bloqueia todos os motores de pesquisa (Disallow: /).' : 'O robots.txt deixa o Google entrar.', 'Remover «Disallow: /» do grupo User-agent: *.');
+  const smInRobots = !!robots && /^\s*sitemap:/im.test(robots);
+  x('tecnico', 'robots-sitemap', 'robots.txt indica o sitemap', robots ? smInRobots || 'warn' : false, smInRobots ? 'Sitemap declarado.' : 'O robots.txt não diz onde está o sitemap.', 'Acrescentar «Sitemap: https://…/sitemap.xml» ao robots.txt.');
+  const locs = sitemap ? (sitemap.match(/<loc>/gi) || []).length : 0;
+  x('tecnico', 'sitemap-urls', 'Sitemap com páginas', sitemap ? locs > 0 || 'warn' : false, sitemap ? `${locs} endereços no sitemap.` : 'Sem sitemap.', 'Gerar um sitemap com todas as páginas importantes.');
+  const gen = decode(pick(meta('name', 'generator') || '', 'content') || '');
+  x('tecnico', 'generator', 'Versão do sistema escondida', !/\d/.test(gen) || 'warn', gen ? `Mostra «${gen.slice(0, 50)}».` : 'Não mostra o sistema usado.', 'Esconder a versão do WordPress ou de outro sistema: facilita ataques.');
+  const deprecated = /<(font|center|marquee|frameset|blink)\b|\.swf\b/i.test(body);
+  x('tecnico', 'deprecated', 'Sem código obsoleto', !deprecated, deprecated ? 'Usa etiquetas antigas (font, center, marquee ou Flash).' : 'Sem etiquetas obsoletas.', 'Substituir etiquetas antigas por CSS.');
+  x('tecnico', 'manifest', 'Ficheiro web manifest', hasRel('manifest') || 'warn', hasRel('manifest') ? 'Tem manifest.' : 'Sem manifest.', 'Adicionar site.webmanifest com o nome e os ícones do site.');
+  x('tecnico', 'apple-icon', 'Ícone para iPhone', hasRel('apple-touch-icon') || 'warn', hasRel('apple-touch-icon') ? 'Tem apple-touch-icon.' : 'Sem apple-touch-icon.', 'Adicionar um apple-touch-icon de 180×180.');
+
+  // --- Conteúdo
+  const titles = (head.match(/<title\b/gi) || []).length, descs = metas.filter((m) => (pick(m, 'name') || '').toLowerCase() === 'description').length;
+  x('conteudo', 'dup-meta', 'Um só título e uma só descrição', titles <= 1 && descs <= 1, `${titles} títulos e ${descs} descrições.`, 'Deixar só um <title> e uma meta description por página.');
+  const title = decode((head.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]).toLowerCase();
+  const h1 = decode(((body.match(/<h1\b[\s\S]*?<\/h1>/i) || [''])[0]).replace(/<[^>]+>/g, ' ')).toLowerCase();
+  const words = (s) => new Set(s.split(/[^a-zà-ÿ0-9]+/).filter((w) => w.length > 3));
+  const tw = words(title), shared = [...words(h1)].filter((w) => tw.has(w)).length;
+  x('conteudo', 'title-h1', 'Título e H1 falam do mesmo', !h1 || !title ? 'warn' : shared > 0 || 'warn', shared ? 'O H1 repete palavras do título.' : 'O H1 e o título não têm palavras em comum.', 'Usar no H1 as mesmas palavras principais do título (serviço e zona).');
+  const levels = (body.match(/<h[1-6]\b/gi) || []).map((t) => +t[2]);
+  const skip = levels.some((l, i) => i > 0 && l > levels[i - 1] + 1);
+  x('conteudo', 'headings', 'Hierarquia de títulos', !levels.length ? 'warn' : !skip || 'warn', skip ? 'Há títulos que saltam níveis (por exemplo H2 para H4).' : `${levels.length} títulos bem ordenados.`, 'Usar H1, H2 e H3 por ordem, sem saltar níveis.');
+  const ratio = html.length ? text.length / html.length : 0;
+  x('conteudo', 'ratio', 'Proporção de texto', ratio >= 0.1 ? true : ratio >= 0.05 ? 'warn' : false, `${Math.round(ratio * 100)}% do código é texto visível.`, 'Mais texto útil e menos código: o Google precisa de texto para perceber a página.');
+  const internal = hrefs.filter((h) => h.startsWith('/') && !h.startsWith('//') || h.includes(host)).length;
+  x('conteudo', 'internal', 'Ligações internas', internal >= 5 ? true : internal >= 2 ? 'warn' : false, `${internal} ligações para outras páginas do site.`, 'Ligar a página principal às páginas de serviços, contactos e trabalhos.');
+  const empty = anchors.filter((a) => !/tabindex=["']?-1|aria-hidden=["']?true/i.test(a) && !decode(a.replace(/<img\b[^>]*alt=["'][^"']+["'][^>]*>/gi, 'img').replace(/<[^>]+>/g, '')) && !/aria-label|title=/i.test(a)).length;
+  x('conteudo', 'empty-links', 'Ligações com texto', empty === 0 ? true : empty <= 3 ? 'warn' : false, `${empty} ligações sem texto nem descrição.`, 'Dar texto ou aria-label a cada ligação (ícones incluídos).');
+  const ogDesc = !!meta('property', 'og:description'), tw2 = !!meta('name', 'twitter:card');
+  x('conteudo', 'og-desc', 'Descrição para as redes', ogDesc || 'warn', ogDesc ? 'Tem og:description.' : 'Sem og:description.', 'Adicionar og:description para a pré-visualização no WhatsApp e no Facebook.');
+  x('conteudo', 'twitter', 'Cartão de pré-visualização (X/Twitter)', tw2 || 'warn', tw2 ? 'Tem twitter:card.' : 'Sem twitter:card.', 'Adicionar <meta name="twitter:card" content="summary_large_image">.');
+  const kw = !!meta('name', 'keywords');
+  x('conteudo', 'keywords', 'Sem meta keywords', !kw || 'warn', kw ? 'Usa meta keywords, que o Google ignora há anos.' : 'Não usa meta keywords.', 'Remover a meta keywords e pôr as palavras no texto da página.');
+  const cy = (text.match(/(?:©|copyright)\s*(?:\d{4}\s*[-–]\s*)?(\d{4})/i) || [])[1];
+  x('conteudo', 'year', 'Site atualizado', !cy ? 'warn' : +cy >= year - 1 || 'warn', cy ? `O rodapé diz ${cy}.` : 'Não encontrámos o ano no rodapé.', 'Atualizar o ano e o conteúdo: um site parado parece um negócio parado.');
+
+  // --- Velocidade
+  const enc = hd.get('content-encoding') || '';
+  x('velocidade', 'compress', 'Compressão (gzip/brotli)', /gzip|br|zstd|deflate/i.test(enc), enc ? `Comprimido com ${enc}.` : 'O HTML vai sem compressão.', 'Ativar a compressão gzip ou brotli no servidor.');
+  const blocking = (head.match(/<script\b[^>]*\bsrc=[^>]*>/gi) || []).filter((s) => !/\b(async|defer)\b|type=["']?module/i.test(s)).length;
+  x('velocidade', 'blocking', 'Scripts que bloqueiam o carregamento', blocking === 0 ? true : blocking <= 2 ? 'warn' : false, `${blocking} scripts no <head> sem async/defer.`, 'Carregar os scripts com defer ou async, ou movê-los para o fim.');
+  const ext = scripts.filter((s) => /\bsrc=/i.test(s)).length;
+  x('velocidade', 'scripts', 'Número de scripts', ext <= 15 ? true : ext <= 30 ? 'warn' : false, `${ext} ficheiros JavaScript.`, 'Retirar plugins e scripts que não são precisos.');
+  const css = links.filter((l) => /stylesheet/i.test(l)).length;
+  x('velocidade', 'css', 'Número de folhas de estilo', css <= 6 ? true : css <= 12 ? 'warn' : false, `${css} ficheiros CSS.`, 'Juntar as folhas de estilo e retirar as que não são usadas.');
+  const lazy = imgs.filter((i) => /loading=["']?lazy/i.test(i)).length;
+  x('velocidade', 'lazy', 'Imagens carregadas quando aparecem', imgs.length <= 4 || lazy > 0 || 'warn', `${lazy} de ${imgs.length} imagens com loading="lazy".`, 'Usar loading="lazy" nas imagens abaixo do primeiro ecrã.');
+  const modern = imgs.filter((i) => /\.(webp|avif)\b|format=(webp|avif)/i.test(i)).length + (html.match(/<source[^>]*type=["']image\/(webp|avif)/gi) || []).length;
+  x('velocidade', 'formats', 'Imagens em formato moderno', !imgs.length || modern > 0 || 'warn', imgs.length ? `${modern} imagens em WebP ou AVIF.` : 'Sem imagens.', 'Converter as imagens para WebP ou AVIF: ficam muito mais leves.');
+  const dims = imgs.filter((i) => /\bwidth=/i.test(i) && /\bheight=/i.test(i)).length;
+  x('velocidade', 'dims', 'Imagens com tamanho definido', !imgs.length || dims / imgs.length >= 0.8 ? true : 'warn', imgs.length ? `${dims} de ${imgs.length} imagens com largura e altura.` : 'Sem imagens.', 'Indicar width e height nas imagens para a página não «saltar» ao carregar.');
+
+  // --- Segurança
+  const hsts = !!hd.get('strict-transport-security');
+  x('seguranca', 'hsts', 'HTTPS obrigatório (HSTS)', !https ? false : hsts || 'warn', hsts ? 'Tem HSTS.' : 'Sem HSTS.', 'Ativar o cabeçalho Strict-Transport-Security.');
+  const secH = ['x-content-type-options', 'referrer-policy'].filter((k) => hd.get(k)).length + (hd.get('x-frame-options') || /frame-ancestors/i.test(hd.get('content-security-policy') || '') ? 1 : 0);
+  x('seguranca', 'headers', 'Cabeçalhos de segurança', secH === 3 ? true : secH >= 1 ? 'warn' : false, `${secH} de 3 cabeçalhos básicos (nosniff, referrer, frame).`, 'Ativar X-Content-Type-Options, Referrer-Policy e X-Frame-Options.');
+  const mixed = https && /<(?:img|script|iframe|source|video|audio)\b[^>]*\bsrc=["']http:\/\/|<link\b[^>]*stylesheet[^>]*href=["']http:\/\//i.test(html);
+  x('seguranca', 'mixed', 'Sem conteúdo misto', !mixed, mixed ? 'A página carrega ficheiros por http:// dentro de https.' : 'Tudo carregado por https.', 'Trocar todos os endereços http:// de imagens e scripts por https://.');
+  const unsafe = anchors.filter((a) => /target=["']?_blank/i.test(a) && !/noopener|noreferrer/i.test(a)).length;
+  x('seguranca', 'noopener', 'Ligações externas seguras', unsafe === 0 || 'warn', `${unsafe} ligações para fora sem rel="noopener".`, 'Acrescentar rel="noopener" às ligações que abrem noutro separador.');
+
+  // --- Presença local e legal
+  x('local', 'biz-schema', 'Dados da empresa para o Google', bizType ? true : types.size ? 'warn' : false, bizType ? `Tipo ${bizType}.` : types.size ? `Só tem ${[...types].slice(0, 3).join(', ')}.` : 'Sem dados da empresa.', 'Adicionar LocalBusiness (ou o tipo do negócio) com nome, morada, telefone e horário.');
+  x('local', 'ld-valid', 'Dados estruturados sem erros', ldBad === 0 || false, ldBad ? `${ldBad} blocos JSON-LD com erros.` : 'Os dados estruturados leem-se bem.', 'Corrigir o JSON-LD (validar em validator.schema.org).');
+  x('local', 'nap', 'Morada e telefone nos dados', /"address"/.test(ldText) && /"telephone"/.test(ldText) ? true : /"address"|"telephone"/.test(ldText) ? 'warn' : false, 'Nome, morada e telefone iguais no site e no Google ajudam no Maps.', 'Pôr morada e telefone nos dados estruturados.');
+  x('local', 'hours', 'Horário', /openingHours/i.test(ldText) || /hor[áa]rio|aberto|segunda|seg\s*[-–a]/i.test(text) || 'warn', 'Quem procura «perto de mim» quer saber se está aberto.', 'Mostrar o horário na página e nos dados estruturados.');
+  x('local', 'map', 'Mapa ou morada', has(/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google/i) || /<iframe[^>]*google\.[a-z.]+\/maps/i.test(html) || /\b\d{4}-\d{3}\b/.test(text) || 'warn', 'Um mapa ou a morada completa ajudam o cliente a chegar.', 'Pôr a morada com código postal e um link para o Google Maps.');
+  x('local', 'privacy', 'Política de privacidade', has(/privacidad|privacy|rgpd|gdpr|datenschutz/i) || /privacidade|privacy/i.test(text) || false, 'Obrigatória pelo RGPD quando há formulários ou estatísticas.', 'Criar uma página de privacidade e ligá-la no rodapé.');
+  x('local', 'complaints', 'Livro de Reclamações', has(/livroreclamacoes/i) || /livro de reclama/i.test(text) || 'warn', 'Obrigatório em Portugal para quem vende ao consumidor.', 'Adicionar o link para livroreclamacoes.pt no rodapé.');
+
+  // --- Contactos e conversão
+  x('conversao', 'tel', 'Ligar com um toque', has(/^tel:/i) || false, has(/^tel:/i) ? 'Tem link de telefone.' : 'O telefone não é clicável.', 'Pôr o telefone como link tel:, para ligar direto do telemóvel.');
+  x('conversao', 'whatsapp', 'WhatsApp', has(/wa\.me|whatsapp\.com|api\.whatsapp/i) || 'warn', has(/wa\.me|whatsapp/i) ? 'Tem WhatsApp.' : 'Sem botão de WhatsApp.', 'Adicionar um botão de WhatsApp: muitos clientes preferem escrever.');
+  x('conversao', 'email', 'Email clicável', has(/^mailto:/i) || 'warn', has(/^mailto:/i) ? 'Tem link de email.' : 'Sem email clicável.', 'Pôr o email como link mailto:.');
+  x('conversao', 'form', 'Formulário de contacto', /<form\b/i.test(body) || has(/contact|contato|contacto|orcamento|orçamento/i) || 'warn', /<form\b/i.test(body) ? 'Tem formulário.' : 'Sem formulário na página.', 'Pôr um formulário curto de pedido de contacto ou orçamento.');
+  const socials = ['instagram.com', 'facebook.com', 'linkedin.com', 'tiktok.com', 'youtube.com'].filter((s) => hrefs.some((h) => h.includes(s)));
+  x('conversao', 'social', 'Ligação às redes sociais', socials.length > 0 || 'warn', socials.length ? `Liga a ${socials.join(', ')}.` : 'Sem ligações às redes.', 'Ligar ao Instagram, Facebook ou LinkedIn do negócio.');
+  const analytics = /googletagmanager|google-analytics|gtag\(|plausible|matomo|clarity\.ms|fbq\(/i.test(html);
+  x('conversao', 'analytics', 'Estatísticas de visitas', analytics || 'warn', analytics ? 'Mede as visitas.' : 'Não encontrámos estatísticas no código da página.', 'Instalar o Google Analytics (com aviso de cookies) para saber de onde vêm os clientes.');
+
+  // --- Pesquisa com IA
+  x('ia', 'llms', 'Ficheiro llms.txt', pr.llms || 'warn', pr.llms ? 'Tem llms.txt.' : 'Sem llms.txt.', 'Criar /llms.txt com o resumo do negócio para o ChatGPT e outros assistentes.');
+  const ai = ['gptbot', 'oai-searchbot', 'chatgpt-user', 'claudebot', 'perplexitybot', 'google-extended'].filter((b) => blocked.has(b));
+  x('ia', 'ai-bots', 'Assistentes de IA podem ler o site', ai.length === 0 || false, ai.length ? `O robots.txt bloqueia ${ai.join(', ')}.` : 'Nenhum assistente de IA bloqueado.', 'Deixar o GPTBot, o ClaudeBot e o PerplexityBot ler o site, para o negócio poder ser recomendado.');
+  x('ia', 'faq', 'Perguntas frequentes', types.has('FAQPage') || /perguntas frequentes|faq/i.test(text) || 'warn', types.has('FAQPage') ? 'Tem FAQ com dados estruturados.' : 'Sem perguntas frequentes marcadas.', 'Responder às perguntas dos clientes numa secção FAQ com dados FAQPage.');
+  return out;
+}
+
+// What the visitor sees about the full report: how many checks, how many problems, per category
+function summary(extra) {
+  const cats = {};
+  for (const c of extra) if (c.status !== 'ok') cats[c.cat] = (cats[c.cat] || 0) + 1;
+  return { total: extra.length, problems: Object.values(cats).reduce((a, b) => a + b, 0), cats };
 }
 
 module.exports = async function handler(req, res) {
@@ -259,8 +434,10 @@ module.exports = async function handler(req, res) {
       return send(422, { error: ERR.status[li].replace('{code}', page.status) });
     }
     if (!/html/i.test(page.headers.get('content-type') || '')) return fail(422, 'html');
-    const [robots, sitemap] = await robotsAndSitemap(page.url.origin);
-    send(200, { url: page.url.href, ...analyse(page, robots, sitemap, lang) });
+    const [{ robots, sitemap }, pr] = await Promise.all([robotsAndSitemap(page.url.origin), probes(page.url)]);
+    const extra = analyseExtra(page, robots, sitemap, pr);
+    // the visitor sees the 19 checks plus only the size of the full report; the details come with the report
+    send(200, { url: page.url.href, ...analyse(page, !!robots, !!sitemap, lang), extra: summary(extra) });
   } catch (e) {
     fail(502, e.name === 'AbortError' ? 'timeout' : e.key && ERR[e.key] ? e.key : 'open');
   }
@@ -268,3 +445,7 @@ module.exports = async function handler(req, res) {
 
 module.exports.isPrivateIp = isPrivateIp;
 module.exports.analyse = analyse;
+module.exports.analyseExtra = analyseExtra;
+module.exports.summary = summary;
+module.exports.CATS = CATS;
+module.exports.internals = { get, robotsAndSitemap, probes };
