@@ -778,8 +778,8 @@ async function loadNl() {
     </article>`;
   }).join('') || '<p class="hint">Ainda não há newsletters. O primeiro rascunho aparece aqui três dias antes da data acima, ou carrega em «+ Rascunho agora».</p>';
 }
-async function nlPreview(subject, body) {
-  const { html } = await api('nl_preview', { body: { subject, body } });
+async function nlPreview(subject, body, kind, id) {
+  const { html } = await api('nl_preview', { body: { subject, body, kind, id } });
   $('#mTitle').textContent = 'Newsletter: pré-visualização';
   $('#mMeta').innerHTML = `<dt>De</dt><dd>Destaca &lt;contacto@destaca.site&gt;</dd><dt>Para</dt><dd>subscritores da newsletter (exemplo com o nome «Diogo»)</dd><dt>Assunto</dt><dd><b>${esc(subject)}</b></dd>`;
   $('#mEdit').hidden = true; $('#mEditBtn').hidden = true;
@@ -792,7 +792,7 @@ $('#nlList').onclick = async (e) => {
   const card = e.target.closest('.nlcard'); if (!card) return;
   const id = Number(card.dataset.id), subject = card.querySelector('[name=subject]').value.trim(), body = card.querySelector('[name=body]').value.trim();
   const btn = e.target.closest('button'); if (!btn) return;
-  if (btn.hasAttribute('data-nl-prev')) return nlPreview(subject, body);
+  if (btn.hasAttribute('data-nl-prev')) return nlPreview(subject, body, nlData.items.find((i) => i.id === id)?.kind, id);
   const save = async () => { if (FORBIDDEN.test(subject + body)) { toast('Tire «grátis/gratuito/sem custo» do texto (risco de spam)'); throw 0; } await api('nl', { body: { id, subject, body } }); };
   btn.disabled = true;
   try {

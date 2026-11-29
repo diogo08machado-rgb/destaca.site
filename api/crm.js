@@ -518,6 +518,7 @@ async function autoPlan() {
 const setting = async (k) => (await q('select value from settings where key=$1', [k]))[0]?.value ?? null;
 const setSetting = (k, v) => q('insert into settings (key,value) values ($1,$2) on conflict (key) do update set value=$2', [k, v]);
 const addDays = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const nlHtml = (n) => nl.html(n.subject, n.body, { kind: n.kind, seed: n.id || 0, campaign: n.kind === 'boas_vindas' ? 'boas-vindas' : 'newsletter-' + (n.id || 0) });
 const ddmm = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
 const at10 = `(($1::date + time '10:00') at time zone 'Europe/Lisbon')`;
 const workday = (iso) => { while ([0, 6].includes(new Date(`${iso}T12:00:00Z`).getUTCDay()) || holiday(iso)) iso = addDays(iso, 1); return iso; }; // a Tuesday holiday moves to Wednesday
@@ -550,7 +551,7 @@ async function nlTick() {
   for (const n of await q(`update newsletters set status='a enviar' where id in (select id from newsletters where kind='periodica' and status='aprovada' and send_at<=now() order by send_at limit 1 for update skip locked) returning *`)) {
     try {
       if (nl.FORBIDDEN.test(n.subject + n.body)) throw new Error('tem «grátis/gratuito/sem custo»');
-      const camp = await nl.sendCampaign({ subject: n.subject, html: nl.html(n.subject, n.body), name: `CRM newsletter ${n.id}` });
+      const camp = await nl.sendCampaign({ subject: n.subject, html: nlHtml(n), name: `CRM newsletter ${n.id}` });
       await q(`update newsletters set status='enviada', sent_at=now(), campaign=$2, error=null where id=$1`, [n.id, camp]);
       const sentDay = lisbonNow().slice(0, 10);
       if ((await nlNext()) <= sentDay) await setSetting('nl_next', workday(nl.nextTuesday(addDays(sentDay, nl.EVERY_DAYS - 7))));
@@ -577,7 +578,7 @@ async function nlTick() {
     const fresh = (await nl.subscribers()).filter((s) => !done.has(s.contact_id) && String(s.subscription_date || '') >= since).slice(0, 5);
     for (const s of fresh) {
       try {
-        await nl.sendCampaign({ subject: w.subject, html: nl.html(w.subject, w.body), name: `CRM boas-vindas ${s.contact_id}`, to: s.email });
+        await nl.sendCampaign({ subject: w.subject, html: nlHtml(w), name: `CRM boas-vindas ${s.contact_id}`, to: s.email });
         await q('insert into nl_welcomed (contact_id,email) values ($1,$2) on conflict do nothing', [s.contact_id, s.email]);
         out.nl_welcome = (out.nl_welcome || 0) + 1;
       } catch (e) { out.nl_welcome_error = e.message; break; }
@@ -602,7 +603,7 @@ async function nlAction(b, by) {
   else if (b.action === 'cancel') await q(`update newsletters set status='cancelada' where id=$1 and status in ('rascunho','aprovada','erro')`, [n.id]);
   else if (b.action === 'test') {
     if (!mail.ready()) throw fail('Falta a palavra-passe de app do Gmail.', 503);
-    await mail.sendHtml({ to: mail.USER, subject: `[Teste] ${n.subject}`, html: nl.sample(nl.html(n.subject, n.body)) });
+    await mail.sendHtml({ to: mail.USER, subject: `[Teste] ${n.subject}`, html: nl.sample(nlHtml(n)) });
     return { ok: true, to: mail.USER };
   } else throw fail('Ação desconhecida.', 400);
   return { ok: true };
@@ -856,7 +857,7 @@ module.exports = async function handler(req, res) {
       return send(200, { ok: true });
     }
     if (a === 'nl_action' && req.method === 'POST') return send(200, await nlAction(await readBody(req), by));
-    if (a === 'nl_preview' && req.method === 'POST') { const b = await readBody(req); return send(200, { html: nl.sample(nl.html(String(b.subject || ''), String(b.body || '').slice(0, 20000))) }); }
+    if (a === 'nl_preview' && req.method === 'POST') { const b = await readBody(req); return send(200, { html: nl.sample(nlHtml({ subject: String(b.subject || ''), body: String(b.body || '').slice(0, 20000), kind: b.kind === 'boas_vindas' ? 'boas_vindas' : 'periodica', id: Number(b.id) || 0 })) }); }
     if (a === 'preview' && req.method === 'POST') { const b = await readBody(req); return send(200, mail.build(String(b.body || '').slice(0, 20000))); }
     if (a === 'status') { const [s] = await q("select value from settings where key='mail_synced_at'"); return send(200, { gmail: mail.ready(), synced_at: s?.value || null }); }
     // Admin actions: only with the api key (scripts in prospeccao/).
