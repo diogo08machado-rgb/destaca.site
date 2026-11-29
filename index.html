@@ -188,6 +188,66 @@
   </div>
 </section>
 
+<section class="ig" id="instagram" aria-labelledby="ig-h">
+  <style>
+    .ig{padding-left:0;padding-right:0;overflow:hidden;background:var(--ink);color:var(--on-ink)}
+    .ig-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 32px;padding:0 var(--m);margin-bottom:clamp(32px,4vw,56px)}
+    .ig-head h2{max-width:16ch}
+    .ig-head p{color:var(--on-ink-soft);margin-top:12px;max-width:44ch}
+    .ig-handle{display:block;font-size:clamp(34px,6vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--hot);text-decoration:none;margin-bottom:10px}
+    .ig-handle:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+    .ig-track{display:flex;width:max-content;animation:ig-roll 60s linear infinite}
+    .ig:hover .ig-track,.ig-track:focus-within{animation-play-state:paused}
+    .ig-row{display:flex;gap:16px;padding:0 8px;margin:0;list-style:none}
+    .ig-row a{display:block;width:clamp(180px,22vw,280px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;transition:transform 300ms var(--ease)}
+    .ig-row a:hover,.ig-row a:focus-visible{transform:translateY(-6px)}
+    .ig-row a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+    .ig-row img{width:100%;height:100%;object-fit:cover;display:block}
+    @keyframes ig-roll{to{transform:translateX(-50%)}}
+    @media (prefers-reduced-motion:reduce){.ig-track{animation:none;width:auto;overflow-x:auto}.ig-row[aria-hidden]{display:none}}
+  </style>
+  <div class="ig-head">
+    <div>
+      <h2 class="h3 rv" id="ig-h">Dicas para pequenos negócios, todas as semanas.</h2>
+      <p class="rv">Sites, Google e clientes, explicados em vídeos curtos e carrosséis no nosso Instagram.</p>
+    </div>
+    <div class="rv">
+      <a class="ig-handle" href="https://www.instagram.com/destacasite/" target="_blank" rel="noopener">@destacasite</a>
+      <a class="btn btn-hot" href="https://www.instagram.com/destacasite/" target="_blank" rel="noopener">Seguir no Instagram</a>
+    </div>
+  </div>
+  <div class="ig-track">
+    <ul class="ig-row" aria-label="Publicações recentes no Instagram">
+      <li><a href="https://www.instagram.com/destacasite/reel/DgMtHpRB3Tk/" target="_blank" rel="noopener"><img src="/assets/ig/1.webp" width="400" height="500" alt="Vídeo da Destaca com dicas para pequenos negócios" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/p/DgKnl9ZCEW_/" target="_blank" rel="noopener"><img src="/assets/ig/2.webp" width="400" height="500" alt="O que escrever na descrição do teu Perfil Google" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/DgI1tBTjW1p/" target="_blank" rel="noopener"><img src="/assets/ig/3.webp" width="400" height="500" alt="Vídeo: como chegar a mais clientes" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/p/Df6rjQxESkk/" target="_blank" rel="noopener"><img src="/assets/ig/4.webp" width="400" height="500" alt="Hoje, o boca-a-boca acaba no Google" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/Df4l820iTBv/" target="_blank" rel="noopener"><img src="/assets/ig/5.webp" width="400" height="500" alt="Vídeo: o teu site demora a carregar?" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/p/Df20K1VlpRt/" target="_blank" rel="noopener"><img src="/assets/ig/6.webp" width="400" height="500" alt="5 erros que fazem perder vendas na Black Friday" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/Dfop-ekj_hQ/" target="_blank" rel="noopener"><img src="/assets/ig/7.webp" width="400" height="500" alt="Vídeo: lojas e preços" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/p/DfmkmJqjW3k/" target="_blank" rel="noopener"><img src="/assets/ig/8.webp" width="400" height="500" alt="Como um negócio local ganha às grandes lojas" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/DfkysJTEq0H/" target="_blank" rel="noopener"><img src="/assets/ig/9.webp" width="400" height="500" alt="Vídeo: o que ninguém faz" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/p/DfWodRcjRWm/" target="_blank" rel="noopener"><img src="/assets/ig/10.webp" width="400" height="500" alt="Baixar preços não é estratégia" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/DfUrDNnD7es/" target="_blank" rel="noopener"><img src="/assets/ig/11.webp" width="400" height="500" alt="Vídeo: foi por uma razão" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/DfSxJoYCq0j/" target="_blank" rel="noopener"><img src="/assets/ig/12.webp" width="400" height="500" alt="Vídeo: um exemplo prático" loading="lazy" decoding="async"></a></li>
+    </ul>
+    <ul class="ig-row" aria-hidden="true">
+      <li><a href="https://www.instagram.com/destacasite/reel/DgMtHpRB3Tk/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/1.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/p/DgKnl9ZCEW_/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/2.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/DgI1tBTjW1p/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/3.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/p/Df6rjQxESkk/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/4.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/Df4l820iTBv/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/5.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/p/Df20K1VlpRt/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/6.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/Dfop-ekj_hQ/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/7.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/p/DfmkmJqjW3k/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/8.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/DfkysJTEq0H/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/9.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/p/DfWodRcjRWm/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/10.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/DfUrDNnD7es/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/11.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/destacasite/reel/DfSxJoYCq0j/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/ig/12.webp" width="400" height="500" alt="" loading="lazy" decoding="async"></a></li>
+    </ul>
+  </div>
+</section>
+
 <section class="services" id="servicos" aria-labelledby="servicos-h">
   <ul class="cap">
     <li class="cap-head"><h2 id="servicos-h">Criação de sites e SEO</h2></li>
