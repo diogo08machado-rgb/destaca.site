@@ -1,17 +1,17 @@
 // DEST, the Destaca site assistant: POST /api/dest { messages: [{role, content}], lang } -> { reply }
-// Answers only from what the site says (llms-full.txt) and hands real requests over to WhatsApp or the quote form.
+// Answers only from what the site says (llms.txt: services, prices, process, FAQ) and hands real requests over to WhatsApp or the quote form.
 // Claude through Vercel AI Gateway: on Vercel the request's OIDC token authenticates; locally set AI_GATEWAY_API_KEY.
 const Anthropic = require('@anthropic-ai/sdk').default;
 
-const MODEL = 'anthropic/claude-opus-5.5';
+const MODEL = 'anthropic/claude-sonnet-5.5';
 const MAX_TURNS = 12, MAX_CHARS = 800;
 const LANGS = { pt: 'português de Portugal (trata por "tu", nunca português do Brasil)', en: 'English', es: 'español de España (tutea)', de: 'Deutsch (duze)' };
 
-// the site's own text, fetched once per instance and refreshed every hour
+// the site's summary, fetched once per instance and refreshed every hour
 let kb = { text: '', at: 0 };
 async function knowledge() {
   if (kb.text && Date.now() - kb.at < 3600e3) return kb.text;
-  const r = await fetch('https://destaca.site/llms-full.txt');
+  const r = await fetch('https://destaca.site/llms.txt');
   if (!r.ok) { if (kb.text) return kb.text; throw new Error('kb ' + r.status); }
   kb = { text: await r.text(), at: Date.now() };
   return kb.text;
