@@ -1,12 +1,12 @@
 // Internal CRM for the Destaca team (page: /crm). One function, actions picked with ?a=.
-// Env (Vercel): DATABASE_URL (Postgres: Supabase, transaction pooler) and CRM_SECRET (any long secret).
+// Env (Vercel): DATABASE_URL (Neon). Nothing else.
 // Auth: username + password (scrypt) + 6-digit code from an authenticator app (TOTP), then a random session token
 // kept in the database (cookie __Host-crm, HttpOnly, SameSite=Strict, 7 days). 5 wrong tries lock the user for 15 min.
-// Scripts and agents use "Authorization: Bearer <api key>"; the api key, the clock key and the push (VAPID) key are derived
-// from CRM_SECRET (falls back to DATABASE_URL), so moving the database never changes them.
+// Scripts and agents use "Authorization: Bearer <api key>"; the key is derived from DATABASE_URL.
 // Users are created with prospeccao/crm-user.mjs.
+// ponytail: rotating the Neon password rotates the api key too; give it its own env var if that ever hurts.
 const { createHmac, createHash, createECDH, randomBytes, scryptSync, timingSafeEqual } = require('node:crypto');
-const { Pool } = require('pg');
+const { neon } = require('@neondatabase/serverless');
 const mail = require('./_mail.js');
 const nl = require('./_newsletter.js');
 const webpush = require('web-push');
@@ -18,21 +18,14 @@ const SESSION_DAYS = 7, MAX_TRIES = 5, LOCK_MIN = 15;
 const FREE_MAIL = /^(gmail|googlemail|hotmail|outlook|live|sapo|yahoo|icloud|msn|clix|netcabo|iol|mail)\./i;
 
 let sql, ready;
-// one small pool per function instance; the Supabase transaction pooler (port 6543) shares connections across instances.
-// pg sends unnamed statements, which the pooler's transaction mode accepts. Supabase's certificate isn't in Node's CA list.
-// sslmode in the URL would override the ssl option below (pg 8 reads it as verify-full), so it is dropped.
-const dbUrl = () => String(process.env.DATABASE_URL || '').replace(/([?&])sslmode=[^&]*&?/, '$1').replace(/[?&]$/, '');
-const db = () => (sql ||= new Pool({ connectionString: dbUrl(), max: 3, idleTimeoutMillis: 10000, connectionTimeoutMillis: 10000,
-  ssl: /localhost|127\.0\.0\.1|local-test/.test(process.env.DATABASE_URL || '') ? false : { rejectUnauthorized: false } }));
-const q = (text, params = []) => db().query(text, params).then((r) => r.rows);
-const SECRET = () => process.env.CRM_SECRET || process.env.DATABASE_URL || '';
+const db = () => (sql ||= neon(process.env.DATABASE_URL));
+const q = (text, params = []) => db().query(text, params);
 // Schema: created/updated only when SCHEMA changes (bump it after editing DDL), so a cold start costs one query, not twenty.
-const SCHEMA = '2026-11-29b';
+const SCHEMA = '2026-11-29a';
 const ensure = () => (ready ||= (async () => {
   const [v] = await q(`select value from settings where key='schema'`).catch(() => []);
   if (v?.value === SCHEMA) return;
-  // split before each statement, so the do $$ block keeps its inner «;»
-  for (const s of DDL.split(/;\s*\n(?=\s*(?:create|alter|do)\b)/).filter((x) => x.trim())) await q(s);
+  for (const s of DDL.split(';').filter((x) => x.trim())) await q(s);
   await q(`insert into settings (key,value) values ('schema',$1) on conflict (key) do update set value=$1`, [SCHEMA]);
 })().catch((e) => { ready = null; throw e; }));
 const DDL = `
@@ -78,17 +71,10 @@ const DDL = `
   create table if not exists newsletters (id serial primary key, kind text not null default 'periodica', subject text not null, body text not null,
     status text not null default 'rascunho', send_at timestamptz, sent_at timestamptz, written_by text, approved_by text, approved_at timestamptz,
     campaign text, error text, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
-  create table if not exists nl_welcomed (contact_id text primary key, email text, at timestamptz not null default now());
-  do $$ declare t text; begin
-    -- Supabase exposes the public schema through its Data API: row level security with no policies closes that door.
-    -- The CRM connects as the table owner, which RLS doesn't restrict.
-    foreach t in array array['companies','events','users','sessions','templates','settings','outbox','push_subs','newsletters','nl_welcomed'] loop
-      execute format('alter table %I enable row level security', t);
-    end loop;
-  end $$
+  create table if not exists nl_welcomed (contact_id text primary key, email text, at timestamptz not null default now())
 `;
 
-const apiKey = () => createHmac('sha256', SECRET()).update('crm-api').digest('base64url');
+const apiKey = () => createHmac('sha256', process.env.DATABASE_URL || '').update('crm-api').digest('base64url');
 const same = (a, b) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 const fail = (msg, code) => Object.assign(new Error(msg), { code });
@@ -313,11 +299,11 @@ async function syncMail({ force } = {}) {
 }
 
 // Phone notifications: Web Push from the CRM itself (shows as "Destaca CRM" with the Destaca logo; on iPhone the CRM
-// must be added to the home screen). VAPID keys are derived from CRM_SECRET. Failing to notify never breaks the sync.
+// must be added to the home screen). VAPID keys are derived from DATABASE_URL. Failing to notify never breaks the sync.
 let vapidPub;
 function vapid() {
   if (vapidPub) return vapidPub;
-  const priv = createHmac('sha256', SECRET()).update('crm-vapid').digest();
+  const priv = createHmac('sha256', process.env.DATABASE_URL || '').update('crm-vapid').digest();
   const ecdh = createECDH('prime256v1'); ecdh.setPrivateKey(priv);
   vapidPub = ecdh.getPublicKey().toString('base64url');
   webpush.setVapidDetails('mailto:contacto@destaca.site', vapidPub, priv.toString('base64url'));
@@ -435,7 +421,7 @@ async function followUps(days = 7) {
 
 // ponytail: fixed daily cap to protect the domain's reputation; make it a setting if it ever needs changing often.
 const MAX_PER_DAY = 40;
-const cronKey = () => createHmac('sha256', SECRET()).update('crm-cron').digest('base64url');
+const cronKey = () => createHmac('sha256', process.env.DATABASE_URL || '').update('crm-cron').digest('base64url');
 const lisbonNow = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).replace(',', ''); // "2026-11-09 14:05"
 
 // Leads never e-mailed and not already queued, generic company addresses only, worst site score first.
@@ -907,4 +893,3 @@ module.exports.checkPassword = checkPassword;
 module.exports.hashPassword = hashPassword;
 module.exports.plan = plan;
 module.exports.vapid = vapid;
-module.exports.ensure = () => ensure(); // prospeccao/migrar-supabase.mjs creates the tables on the new database
