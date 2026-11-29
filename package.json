@@ -1,6 +1,7 @@
 {
   "private": true,
   "dependencies": {
+    "@anthropic-ai/sdk": "1.11.0",
     "@neondatabase/serverless": "1.1.0",
     "imapflow": "2.9.1",
     "mailparser": "3.12.4",

@@ -101,6 +101,7 @@ header .sp { flex: 1; } header small { color: #9fb0bb; } header button { backgro
 .tpllist li { padding: 11px 14px; border-bottom: 1px solid var(--line); cursor: pointer; font-weight: 600; }
 .tpllist li:last-child { border-bottom: 0; } .tpllist li:hover, .tpllist li[aria-current=true] { background: var(--or-soft); }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 10px; }
+#vNl .panel { margin-bottom: 12px; } .nlcal { display: flex !important; flex-wrap: wrap; align-items: center; } .nlcard label { display: grid; gap: 4px; } .nlcard input, .nlcard textarea { width: 100%; box-sizing: border-box; } .nlcard textarea { font: inherit; line-height: 1.5; }
 .panel label { display: grid; gap: 4px; font-size: 13px; color: var(--mut); }
 .danger { color: var(--bad); }
 .compose { display: grid; gap: 10px; }
@@ -306,6 +307,7 @@ td small { color: var(--mut); display: block; }
       <button data-view="call">Chamadas <i id="callN"></i></button>
       <button data-view="send">Envios <i id="sendN"></i></button>
       <button data-view="tpl">Modelos</button>
+      <button data-view="nl">Newsletter <i id="nlN"></i></button>
     </nav>
     <span class="sp"></span>
     <button id="sync" title="Ir buscar emails novos ao Gmail"><i data-ic="refresh"></i>Gmail <small id="syncAt"></small></button>
@@ -366,6 +368,13 @@ td small { color: var(--mut); display: block; }
     </div>
   </main>
 
+  <main id="vNl" hidden>
+    <div class="bar"><h2 class="vh">Newsletter</h2><span class="sp"></span><button class="pri" id="nlNew">+ Rascunho agora</button></div>
+    <p class="hint" id="nlInfo"></p>
+    <div class="panel nlcal"><label>Próxima newsletter <input type="date" id="nlNext"></label> <span>às 10:00, depois de 15 em 15 dias. Três dias antes aparece aqui o rascunho e recebes uma notificação. <b>Só sai se for aprovada.</b></span></div>
+    <div class="panel nlwel" id="nlWelcome"></div>
+    <div id="nlList"></div>
+  </main>
   <main id="vTpl" hidden>
     <div class="bar"><h2 class="vh">Modelos de email</h2><span class="sp"></span><button class="pri" id="newTpl">+ Novo modelo</button></div>
     <p class="hint">Campos que se preenchem sozinhos: <code>{empresa}</code> <code>{dominio}</code> <code>{site}</code> <code>{cidade}</code> <code>{setor}</code> <code>{email}</code>. Uma linha só com «—» começa o rodapé em letra pequena (por exemplo, o aviso REMOVER). A assinatura é acrescentada automaticamente.</p>
@@ -506,7 +515,8 @@ $('#logout').onclick = async () => { await fetch('/api/crm?a=logout', { method: 
 let all = [], stage = '', shown = 200, templates = [], view = 'follow';
 function show(v) {
   view = v;
-  for (const [id, name] of [['vFollow', 'follow'], ['vList', 'list'], ['vCall', 'call'], ['vSend', 'send'], ['vTpl', 'tpl']]) $('#' + id).hidden = name !== v;
+  for (const [id, name] of [['vFollow', 'follow'], ['vList', 'list'], ['vCall', 'call'], ['vSend', 'send'], ['vTpl', 'tpl'], ['vNl', 'nl']]) $('#' + id).hidden = name !== v;
+  if (v === 'nl') loadNl();
   if (v === 'call') loadCalls();
   if (v === 'send') openSend();
   document.querySelectorAll('.tabs button').forEach((b) => b.dataset.view === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
@@ -519,8 +529,9 @@ async function start() {
   try { const me = await api('me'); $('#me').textContent = me.username; } catch { return; }
   $('#login').hidden = true; $('#app').hidden = false;
   // everything at once: the follow-up lists, the company list, the queue count and the company in the link
-  show('follow');
+  show(location.hash === '#nl' ? 'nl' : 'follow'); // notifications about the newsletter open /crm/#nl
   load();
+  api('nl').then((n) => { $('#nlN').textContent = n.items.filter((x) => x.status === 'rascunho').length || ''; }).catch(() => {});
   api('outbox').then((o) => { $('#sendN').textContent = o.filter((x) => x.status === 'agendado').length || ''; }).catch(() => {});
   api('calls').then((c) => { calls = c; $('#callN').textContent = c.todo.length || ''; }).catch(() => {});
   const id = new URLSearchParams(location.hash.slice(1)).get('e');
@@ -731,6 +742,87 @@ $('#calls').onclick = async (e) => {
     } catch { btn.disabled = false; }
   };
 };
+
+// ---- newsletter (E-goi list 1: only people who subscribed on the site)
+const NL_ST = { rascunho: ['Por aprovar', 'st-a'], aprovada: ['Aprovada', 'st-agendado'], 'a enviar': ['A enviar', 'st-a'], enviada: ['Enviada', 'st-enviado'], erro: ['Erro', 'st-erro'], cancelada: ['Cancelada', 'st-cancelado'] };
+let nlData = null;
+async function loadNl() {
+  nlData = await api('nl');
+  const n = nlData;
+  $('#nlN').textContent = n.items.filter((x) => x.status === 'rascunho').length || '';
+  $('#nlNext').value = n.next; $('#nlNext').min = local(new Date()).slice(0, 10);
+  $('#nlInfo').innerHTML = `Vai para a lista de subscritores do E-goi (quem se inscreveu no site), nunca para os contactos da prospeção. Todos os emails levam «Remover subscrição».`
+    + (n.egoi ? '' : ' <b style="color:var(--bad)">Faltam as chaves do E-goi na Vercel.</b>')
+    + (n.ai ? ' Os rascunhos são escritos pela IA (Claude) e tu revês.' : ' <b>Sem IA:</b> falta a chave ANTHROPIC_API_KEY na Vercel, por isso o rascunho vem de um modelo para escreveres.');
+  const wel = n.items.find((x) => x.kind === 'boas_vindas' && x.status === 'aprovada');
+  const welDraft = n.items.find((x) => x.kind === 'boas_vindas' && ['rascunho', 'erro'].includes(x.status));
+  $('#nlWelcome').innerHTML = `<b>Boas-vindas a novos inscritos:</b> ` + (wel
+    ? `ligadas desde ${fmt(n.welcome_since?.replace(' ', 'T'))} · ${n.welcomed} enviada(s). <button type="button" data-nl-act="cancel" data-id="${wel.id}">Desligar</button>`
+    : welDraft ? 'desligadas. O texto está em baixo: aprova-o para ligar.' : `desligadas. <button type="button" id="nlWelNew">Criar texto de boas-vindas</button>`);
+  const items = n.items.filter((x) => x.status !== 'cancelada' || x.kind === 'periodica');
+  $('#nlList').innerHTML = items.map((x) => {
+    const [label, cls] = NL_ST[x.status] || [x.status, ''];
+    const open = ['rascunho', 'aprovada', 'erro'].includes(x.status);
+    const when = x.kind === 'boas_vindas' ? 'Boas-vindas (vai sozinho para cada novo inscrito)' : x.sent_at ? `Enviada ${fmt(x.sent_at)}` : `Sai ${fmt(x.send_at)}`;
+    return `<article class="panel nlcard" data-id="${x.id}">
+      <div class="row" style="margin:0"><span class="st ${cls}">${label}</span><b>${esc(when)}</b><small class="sp" style="flex:1">${x.written_by ? `escrita por ${esc(x.written_by)}` : ''}${x.approved_by ? ` · aprovada por ${esc(x.approved_by)}` : ''}</small></div>
+      ${x.error ? `<p class="hint" style="color:var(--bad)">${esc(x.error)}</p>` : ''}
+      <label>Assunto<input name="subject" value="${esc(x.subject)}" ${open ? '' : 'readonly'}></label>
+      <label>Texto<textarea name="body" rows="${open ? 14 : 5}" ${open ? '' : 'readonly'}>${esc(x.body)}</textarea></label>
+      ${open ? '<p class="hint">Linha em branco = parágrafo · «## » = subtítulo · «- » = lista · «BOTÃO: Texto | https://destaca.site/…» = botão · !fname = nome do subscritor.</p>' : ''}
+      <div class="row" style="margin:0"><button type="button" data-nl-prev>Pré-visualizar</button>
+        ${open ? `<button type="button" data-nl-save>Guardar</button><button type="button" data-nl-act="test">Enviar teste para mim</button>` : ''}
+        ${['rascunho', 'erro'].includes(x.status) ? `<button type="button" class="go-sm" data-nl-act="approve">Aprovar</button>` : ''}
+        ${x.status === 'aprovada' ? `<button type="button" data-nl-act="unapprove">Tirar aprovação</button>` : ''}
+        ${open ? `<span class="sp" style="flex:1"></span><button type="button" class="danger" data-nl-act="cancel">Cancelar</button>` : ''}</div>
+    </article>`;
+  }).join('') || '<p class="hint">Ainda não há newsletters. O primeiro rascunho aparece aqui três dias antes da data acima, ou carrega em «+ Rascunho agora».</p>';
+}
+async function nlPreview(subject, body) {
+  const { html } = await api('nl_preview', { body: { subject, body } });
+  $('#mTitle').textContent = 'Newsletter: pré-visualização';
+  $('#mMeta').innerHTML = `<dt>De</dt><dd>Destaca &lt;contacto@destaca.site&gt;</dd><dt>Para</dt><dd>subscritores da newsletter (exemplo com o nome «Diogo»)</dd><dt>Assunto</dt><dd><b>${esc(subject)}</b></dd>`;
+  $('#mEdit').hidden = true; $('#mEditBtn').hidden = true;
+  const f = $('#mFrame');
+  f.onload = () => { try { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; } catch { } };
+  f.srcdoc = html.replace('<head>', '<head><base target="_blank">');
+  if (!$('#modal').open) $('#modal').showModal();
+}
+$('#nlList').onclick = async (e) => {
+  const card = e.target.closest('.nlcard'); if (!card) return;
+  const id = Number(card.dataset.id), subject = card.querySelector('[name=subject]').value.trim(), body = card.querySelector('[name=body]').value.trim();
+  const btn = e.target.closest('button'); if (!btn) return;
+  if (btn.hasAttribute('data-nl-prev')) return nlPreview(subject, body);
+  const save = async () => { if (FORBIDDEN.test(subject + body)) { toast('Tire «grátis/gratuito/sem custo» do texto (risco de spam)'); throw 0; } await api('nl', { body: { id, subject, body } }); };
+  btn.disabled = true;
+  try {
+    if (btn.hasAttribute('data-nl-save')) { await save(); toast('Guardado'); }
+    const act = btn.dataset.nlAct;
+    if (act === 'approve') {
+      const x = nlData.items.find((i) => i.id === id);
+      const msg = x.kind === 'boas_vindas' ? 'Aprovar este texto? A partir de agora, cada pessoa que se inscrever recebe-o sozinha.' : `Aprovar? Sai para todos os subscritores ${fmt(x.send_at)}${new Date(x.send_at) < new Date() ? ' (ou seja, nos próximos minutos)' : ''}.`;
+      if (!confirm(msg)) return;
+      await save(); await api('nl_action', { body: { id, action: 'approve' } }); toast('Aprovada');
+    } else if (act === 'test') { await save(); const r = await api('nl_action', { body: { id, action: 'test' } }); toast(`Teste enviado para ${r.to}`); }
+    else if (act === 'unapprove') { await api('nl_action', { body: { id, action: 'unapprove' } }); toast('Voltou a rascunho'); }
+    else if (act === 'cancel') { if (!confirm('Cancelar esta newsletter?')) return; await api('nl_action', { body: { id, action: 'cancel' } }); toast('Cancelada'); }
+    loadNl();
+  } catch { } finally { btn.disabled = false; }
+};
+$('#nlWelcome').onclick = async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  b.disabled = true;
+  try {
+    if (b.id === 'nlWelNew') { await api('nl', { body: { new: 'boas_vindas' } }); toast('Texto de boas-vindas criado: revê e aprova'); }
+    else if (b.dataset.nlAct === 'cancel') { if (!confirm('Desligar as boas-vindas automáticas?')) return; await api('nl_action', { body: { id: Number(b.dataset.id), action: 'cancel' } }); toast('Boas-vindas desligadas'); }
+    loadNl();
+  } catch { } finally { b.disabled = false; }
+};
+$('#nlNew').onclick = async (e) => {
+  const b = e.target; b.disabled = true; b.textContent = 'A escrever…';
+  try { await api('nl', { body: { new: 'periodica' } }); toast('Rascunho criado: revê e aprova'); loadNl(); } catch { } finally { b.disabled = false; b.textContent = '+ Rascunho agora'; }
+};
+$('#nlNext').onchange = async (e) => { try { await api('nl', { body: { next: e.target.value } }); toast('Data da próxima newsletter mudada'); loadNl(); } catch { loadNl(); } };
 
 // ---- site link, analysis score, e-mail preview
 const nota = (s) => s == null ? '<span class="nota n-none" title="Site sem análise">sem nota</span>'

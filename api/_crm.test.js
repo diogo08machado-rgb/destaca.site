@@ -69,3 +69,15 @@ console.log('preview ok');
   assert.strictEqual(req.headers['Content-Encoding'], 'aes128gcm');
   console.log('push ok');
 }
+
+// Newsletter: the HTML keeps E-goi's unsubscribe link, renders headings/lists/button, and spam words are caught
+{
+  const nl = require('./_newsletter.js');
+  const h = nl.html('Assunto', 'Olá !fname,\n\nTexto com https://destaca.site.\n\n## Passos\n\n- um\n- dois\n\nBOTÃO: Pedir | https://destaca.site/#consultoria');
+  assert.ok(h.includes('href="!remove"') && h.includes('Remover subscrição'), 'unsubscribe link');
+  assert.ok(h.includes('<h2') && h.includes('<ul') && h.includes('Pedir →'), 'blocks');
+  assert.ok(nl.sample(h).includes('Olá Diogo') && !nl.sample(h).includes('!remove'), 'sample fills tags');
+  assert.ok(nl.FORBIDDEN.test('oferta grátis') && nl.FORBIDDEN.test('serviço gratuito') && !nl.FORBIDDEN.test('sem compromisso'));
+  assert.strictEqual(nl.nextTuesday('2026-11-29'), '2026-12-01');
+  console.log('newsletter ok');
+}

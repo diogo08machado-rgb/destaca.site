@@ -8,6 +8,7 @@
 const { createHmac, createHash, createECDH, randomBytes, scryptSync, timingSafeEqual } = require('node:crypto');
 const { neon } = require('@neondatabase/serverless');
 const mail = require('./_mail.js');
+const nl = require('./_newsletter.js');
 const webpush = require('web-push');
 
 const STAGES = ['lead', 'contactado', 'respondeu', 'proposta', 'cliente', 'perdido', 'nao_contactar'];
@@ -20,7 +21,7 @@ let sql, ready;
 const db = () => (sql ||= neon(process.env.DATABASE_URL));
 const q = (text, params = []) => db().query(text, params);
 // Schema: created/updated only when SCHEMA changes (bump it after editing DDL), so a cold start costs one query, not twenty.
-const SCHEMA = '2026-11-10b';
+const SCHEMA = '2026-11-29a';
 const ensure = () => (ready ||= (async () => {
   const [v] = await q(`select value from settings where key='schema'`).catch(() => []);
   if (v?.value === SCHEMA) return;
@@ -66,7 +67,11 @@ const DDL = `
   alter table companies add column if not exists call_feedback text;
   alter table companies add column if not exists call_attempts int not null default 0;
   alter table companies add column if not exists call_at timestamptz;
-  alter table companies add column if not exists call_by text
+  alter table companies add column if not exists call_by text;
+  create table if not exists newsletters (id serial primary key, kind text not null default 'periodica', subject text not null, body text not null,
+    status text not null default 'rascunho', send_at timestamptz, sent_at timestamptz, written_by text, approved_by text, approved_at timestamptz,
+    campaign text, error text, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+  create table if not exists nl_welcomed (contact_id text primary key, email text, at timestamptz not null default now())
 `;
 
 const apiKey = () => createHmac('sha256', process.env.DATABASE_URL || '').update('crm-api').digest('base64url');
@@ -508,6 +513,101 @@ async function autoPlan() {
   return { auto: r };
 }
 
+// ---- Newsletter (E-goi list 1, subscribers only). Every 14 days: a draft 3 days before (AI when ANTHROPIC_API_KEY is set),
+// a push to approve it, and it goes out at 10:00 only if someone approved it. Welcome e-mail for new subscribers once its text is approved.
+const setting = async (k) => (await q('select value from settings where key=$1', [k]))[0]?.value ?? null;
+const setSetting = (k, v) => q('insert into settings (key,value) values ($1,$2) on conflict (key) do update set value=$2', [k, v]);
+const addDays = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const ddmm = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+const at10 = `(($1::date + time '10:00') at time zone 'Europe/Lisbon')`;
+const workday = (iso) => { while ([0, 6].includes(new Date(`${iso}T12:00:00Z`).getUTCDay()) || holiday(iso)) iso = addDays(iso, 1); return iso; }; // a Tuesday holiday moves to Wednesday
+async function nlNext() {
+  let next = await setting('nl_next');
+  if (!next) { next = workday(nl.nextTuesday(addDays(lisbonNow().slice(0, 10), 3))); await setSetting('nl_next', next); }
+  return next;
+}
+async function nlDraft(kind, date) {
+  const prev = (await q(`select subject from newsletters where kind='periodica' and status<>'cancelada' order by id desc limit 8`)).map((r) => r.subject);
+  const d = await nl.draft(kind, prev);
+  const [row] = kind === 'periodica'
+    ? await q(`insert into newsletters (kind,subject,body,send_at,written_by) values ('periodica',$2,$3,${at10},$4) returning id`, [date, d.subject, d.body, d.by])
+    : await q(`insert into newsletters (kind,subject,body,written_by) values ($1,$2,$3,$4) returning id`, [kind, d.subject, d.body, d.by]);
+  return { id: row.id, by: d.by };
+}
+async function nlTick() {
+  if (!nl.egoiReady()) return { nl: 'sem chaves E-goi' };
+  const out = {};
+  const today = lisbonNow().slice(0, 10), next = await nlNext();
+  // 1) draft three days ahead, once per date
+  if (addDays(today, 3) >= next) {
+    const [has] = await q(`select id from newsletters where kind='periodica' and status<>'cancelada' and (send_at at time zone 'Europe/Lisbon')::date=$1::date`, [next]);
+    if (!has) {
+      const d = await nlDraft('periodica', next); out.nl_draft = d.id;
+      await notify('Newsletter para aprovar', `O rascunho da newsletter de ${ddmm(next)} está pronto${d.by === 'IA' ? ' (escrito pela IA)' : ''}. Só sai às 10:00 se o aprovares no CRM, em Newsletter.`, 'https://destaca.site/crm/#nl', 4);
+    }
+  }
+  // 2) send what is approved and due (claimed first, so two clocks never send it twice)
+  for (const n of await q(`update newsletters set status='a enviar' where id in (select id from newsletters where kind='periodica' and status='aprovada' and send_at<=now() order by send_at limit 1 for update skip locked) returning *`)) {
+    try {
+      if (nl.FORBIDDEN.test(n.subject + n.body)) throw new Error('tem «grátis/gratuito/sem custo»');
+      const camp = await nl.sendCampaign({ subject: n.subject, html: nl.html(n.subject, n.body), name: `CRM newsletter ${n.id}` });
+      await q(`update newsletters set status='enviada', sent_at=now(), campaign=$2, error=null where id=$1`, [n.id, camp]);
+      const sentDay = lisbonNow().slice(0, 10);
+      if ((await nlNext()) <= sentDay) await setSetting('nl_next', workday(nl.nextTuesday(addDays(sentDay, nl.EVERY_DAYS - 7))));
+      await notify('Newsletter enviada', `«${n.subject}» saiu para a lista de subscritores.`, 'https://destaca.site/crm/#nl', 3);
+      out.nl_sent = n.id;
+    } catch (e) {
+      await q(`update newsletters set status='erro', error=$2 where id=$1`, [n.id, String(e.message).slice(0, 300)]);
+      await notify('Newsletter não saiu', `«${n.subject}»: ${String(e.message).slice(0, 120)}`, 'https://destaca.site/crm/#nl', 4);
+    }
+  }
+  // 3) the date passed without approval: nothing is sent, warn once and move the calendar on (approving later still sends it)
+  if (next < today) {
+    await setSetting('nl_next', workday(nl.nextTuesday(addDays(today, nl.EVERY_DAYS - 7))));
+    const [late] = await q(`select id, subject from newsletters where kind='periodica' and status='rascunho' and (send_at at time zone 'Europe/Lisbon')::date=$1::date`, [next]);
+    if (late) await notify('Newsletter não aprovada', `«${late.subject}» não saiu a ${ddmm(next)} porque não foi aprovada. Se a aprovares agora, sai logo.`, 'https://destaca.site/crm/#nl', 3);
+  }
+  // 4) welcome e-mail to new subscribers (checked every 10 minutes, at most 5 per run)
+  const [w] = await q(`select * from newsletters where kind='boas_vindas' and status='aprovada' order by id desc limit 1`);
+  const checked = await setting('nl_welcome_checked');
+  if (w && (!checked || Date.now() - Date.parse(checked) > 600000)) {
+    await setSetting('nl_welcome_checked', new Date().toISOString());
+    const since = (await setting('nl_welcome_since')) || '9999';
+    const done = new Set((await q('select contact_id from nl_welcomed')).map((r) => r.contact_id));
+    const fresh = (await nl.subscribers()).filter((s) => !done.has(s.contact_id) && String(s.subscription_date || '') >= since).slice(0, 5);
+    for (const s of fresh) {
+      try {
+        await nl.sendCampaign({ subject: w.subject, html: nl.html(w.subject, w.body), name: `CRM boas-vindas ${s.contact_id}`, to: s.email });
+        await q('insert into nl_welcomed (contact_id,email) values ($1,$2) on conflict do nothing', [s.contact_id, s.email]);
+        out.nl_welcome = (out.nl_welcome || 0) + 1;
+      } catch (e) { out.nl_welcome_error = e.message; break; }
+    }
+  }
+  return out;
+}
+async function nlAction(b, by) {
+  const [n] = await q('select * from newsletters where id=$1', [b.id]);
+  if (!n) throw fail('Newsletter não encontrada.', 404);
+  if (b.action === 'approve') {
+    if (!['rascunho', 'erro'].includes(n.status)) throw fail('Só se aprova um rascunho.', 409);
+    if (nl.FORBIDDEN.test(n.subject + n.body)) throw fail('Tire «grátis/gratuito/sem custo» (risco de spam).', 400);
+    if (/\(escreve/i.test(n.subject + n.body)) throw fail('O texto ainda tem partes por escrever.', 400);
+    if (n.kind === 'boas_vindas') {
+      await q(`update newsletters set status='cancelada' where kind='boas_vindas' and status='aprovada' and id<>$1`, [n.id]);
+      // only people who subscribe from now on get it (the current list already knows us)
+      if (!(await setting('nl_welcome_since'))) await setSetting('nl_welcome_since', lisbonNow() + ':00');
+    }
+    await q(`update newsletters set status='aprovada', approved_by=$2, approved_at=now(), error=null, updated_at=now() where id=$1`, [n.id, by]);
+  } else if (b.action === 'unapprove') await q(`update newsletters set status='rascunho', approved_by=null, approved_at=null where id=$1 and status='aprovada'`, [n.id]);
+  else if (b.action === 'cancel') await q(`update newsletters set status='cancelada' where id=$1 and status in ('rascunho','aprovada','erro')`, [n.id]);
+  else if (b.action === 'test') {
+    if (!mail.ready()) throw fail('Falta a palavra-passe de app do Gmail.', 503);
+    await mail.sendHtml({ to: mail.USER, subject: `[Teste] ${n.subject}`, html: nl.sample(nl.html(n.subject, n.body)) });
+    return { ok: true, to: mail.USER };
+  } else throw fail('Ação desconhecida.', 400);
+  return { ok: true };
+}
+
 // Sends what is due. Safe to call often and from several places at once (rows are claimed with SKIP LOCKED).
 async function tick() {
   if (!mail.ready()) return { sent: 0, waiting: 'gmail' };
@@ -626,7 +726,8 @@ module.exports = async function handler(req, res) {
     if (a === 'tick' && same(String(req.headers.authorization || ''), `Bearer ${cronKey()}`)) {
       const read = mail.ready() ? await syncMail().catch((e) => ({ error: e.message, detail: e.responseText || e.response || undefined, auth_failed: e.authenticationFailed || undefined })) : { waiting: 'gmail' };
       const planned = await autoPlan().catch((e) => ({ auto: 'erro: ' + e.message }));
-      return send(200, { read, ...(await tick()), ...planned });
+      const news = await nlTick().catch((e) => ({ nl: 'erro: ' + e.message }));
+      return send(200, { read, ...(await tick()), ...planned, ...news });
     }
 
     const by = await who(req);
@@ -728,6 +829,34 @@ module.exports = async function handler(req, res) {
       }
       return send(200, { ok: true });
     }
+    // Newsletter
+    if (a === 'nl' && req.method === 'GET') {
+      return send(200, { next: await nlNext(), every: nl.EVERY_DAYS, egoi: nl.egoiReady(), ai: nl.aiReady(), welcome_since: await setting('nl_welcome_since'),
+        welcomed: (await q('select count(*)::int n from nl_welcomed'))[0].n,
+        items: await q(`select id,kind,subject,body,status,send_at,sent_at,written_by,approved_by,approved_at,error,created_at from newsletters
+          where status<>'cancelada' or created_at > now()-interval '60 days' order by (status in ('rascunho','aprovada','erro')) desc, coalesce(send_at,created_at) desc limit 40`) });
+    }
+    if (a === 'nl' && req.method === 'POST') {
+      const b = await readBody(req);
+      if (b.new) { // a new draft now: «periodica» for the next date, or the welcome text
+        const kind = b.new === 'boas_vindas' ? 'boas_vindas' : 'periodica';
+        return send(200, await nlDraft(kind, kind === 'periodica' ? await nlNext() : null));
+      }
+      if (b.next) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(b.next) || b.next < lisbonNow().slice(0, 10)) return send(400, { error: 'Escolha uma data a partir de hoje.' });
+        await setSetting('nl_next', b.next);
+        await q(`update newsletters set send_at=${at10} where kind='periodica' and status in ('rascunho','aprovada') and send_at > now()`, [b.next]);
+        return send(200, { ok: true });
+      }
+      const subject = String(b.subject || '').trim().slice(0, 150), body = String(b.body || '').trim().slice(0, 20000);
+      if (!subject || !body) return send(400, { error: 'Falta o assunto ou o texto.' });
+      if (nl.FORBIDDEN.test(subject + body)) return send(400, { error: 'Tire «grátis/gratuito/sem custo» (risco de spam).' });
+      // editing an approved one sends it back to draft: what goes out is always what someone approved
+      await q(`update newsletters set subject=$2, body=$3, status=case when status='aprovada' then 'rascunho' else status end, approved_by=case when status='aprovada' then null else approved_by end, updated_at=now() where id=$1 and status in ('rascunho','aprovada','erro')`, [b.id, subject, body]);
+      return send(200, { ok: true });
+    }
+    if (a === 'nl_action' && req.method === 'POST') return send(200, await nlAction(await readBody(req), by));
+    if (a === 'nl_preview' && req.method === 'POST') { const b = await readBody(req); return send(200, { html: nl.sample(nl.html(String(b.subject || ''), String(b.body || '').slice(0, 20000))) }); }
     if (a === 'preview' && req.method === 'POST') { const b = await readBody(req); return send(200, mail.build(String(b.body || '').slice(0, 20000))); }
     if (a === 'status') { const [s] = await q("select value from settings where key='mail_synced_at'"); return send(200, { gmail: mail.ready(), synced_at: s?.value || null }); }
     // Admin actions: only with the api key (scripts in prospeccao/).

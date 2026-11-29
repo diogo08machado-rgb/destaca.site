@@ -94,4 +94,11 @@ async function send({ to, subject, text, inReplyTo, references }) {
   return info.messageId;
 }
 
-module.exports = { USER, AUTO, FORBIDDEN, ready, fetchSince, send, build, formLead, trimQuoted };
+// ready-made HTML (newsletter tests): same mailbox, no signature added
+async function sendHtml({ to, subject, html }) {
+  if (FORBIDDEN.test(subject + html)) throw Object.assign(new Error('Tire «grátis/gratuito/sem custo» do texto (risco de spam).'), { code: 400 });
+  const t = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: USER, pass: process.env.GMAIL_APP_PASSWORD } });
+  return (await t.sendMail({ from: { name: 'Destaca', address: USER }, to, subject, html })).messageId;
+}
+
+module.exports = { USER, AUTO, FORBIDDEN, ready, fetchSince, send, sendHtml, build, formLead, trimQuoted };
