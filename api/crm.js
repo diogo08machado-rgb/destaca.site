@@ -9,6 +9,7 @@ const { createHmac, createHash, createECDH, randomBytes, scryptSync, timingSafeE
 const { Pool } = require('pg');
 const mail = require('./_mail.js');
 const nl = require('./_newsletter.js');
+const rel = require('./_relatorio.js');
 const webpush = require('web-push');
 
 const STAGES = ['lead', 'contactado', 'respondeu', 'proposta', 'cliente', 'perdido', 'nao_contactar'];
@@ -267,7 +268,7 @@ async function syncMail({ force } = {}) {
   const since = last ? new Date(new Date(last.value) - 2 * 86400000) : new Date('2026-10-27');
   const msgs = await mail.fetchSince(since);
   let added = 0, merged = 0;
-  const fresh = [];
+  const fresh = [], reports = [];
   for (const m of msgs) {
     const out = m.from === mail.USER;
     const ext = `gmail:${m.messageId}`;
@@ -296,6 +297,8 @@ async function syncMail({ force } = {}) {
       thread_id: vals[5], from_addr: m.from, to_addr: vals[8], unread: !out, already_sent: true }, 'gmail');
     if (r.duplicate) continue;
     added++;
+    const site = m.from === 'notify@web3forms.com' && rel.requestedSite(m.text);
+    if (site) reports.push({ company_id: c.id, site, ext: `relatorio:${m.messageId}` });
     // New message from a company in the last day (not old mail, not holiday auto-replies): tell the team's phones.
     if (!out && Date.now() - new Date(m.date) < 86400000 && !mail.AUTO.test(subject || '')) {
       const [co] = await q('select name, stage from companies where id=$1', [c.id]);
@@ -303,6 +306,7 @@ async function syncMail({ force } = {}) {
     }
   }
   await q(`insert into settings (key,value) values ('mail_synced_at',$1) on conflict (key) do update set value=$1`, [started]);
+  for (const x of reports.slice(0, 5)) await reportDraft(x);
   for (const f of fresh.slice(0, 5)) {
     await notify(f.remover ? `${f.name} pediu REMOVER` : `📩 ${f.name} respondeu`,
       f.remover ? 'Já ficou em «Não contactar». Não é preciso responder.' : `${f.subject}\n${f.snippet}\n\nResponde o mais rápido possível.`,
@@ -310,6 +314,21 @@ async function syncMail({ force } = {}) {
   }
   if (fresh.length > 5) await notify(`📩 Mais ${fresh.length - 5} emails de empresas`, 'Vê a lista «A seguir → Responder» no CRM.', 'https://destaca.site/crm/', 4);
   return { added, merged, read: msgs.length, notified: fresh.length, synced_at: started };
+}
+
+// «Pedir o relatório completo» from the site: the full report becomes a draft on the company's timeline.
+// Nothing is sent: someone opens it in the CRM, reviews it and sends it from the email box.
+async function reportDraft({ company_id, site, ext }) {
+  try {
+    const r = await rel.report(site);
+    const e = await addEvent({ company_id, kind: 'rascunho', subject: r.subject, body: r.text, ext_id: ext, by: 'relatório' }, 'agente');
+    if (e.duplicate) return;
+    const [co] = await q('select name from companies where id=$1', [company_id]);
+    await notify('Relatório para rever', `${co.name} pediu o relatório completo de ${r.host} (${r.checks} verificações). O rascunho está no CRM: revê e envia.`, `https://destaca.site/crm/#e=${company_id}`, 4);
+  } catch (err) {
+    await addEvent({ company_id, kind: 'nota', subject: `Não consegui gerar o relatório de ${site}`, body: `${err.key || err.message}
+Gera-o à mão: node api/_relatorio.js ${site}`, ext_id: ext + ':erro' }, 'agente').catch(() => {});
+  }
 }
 
 // Phone notifications: Web Push from the CRM itself (shows as "Destaca CRM" with the Destaca logo; on iPhone the CRM

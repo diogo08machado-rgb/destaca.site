@@ -82,3 +82,13 @@ console.log('preview ok');
   assert.strictEqual(nl.nextTuesday('2026-11-29'), '2026-12-01');
   console.log('newsletter ok');
 }
+
+// Full SEO report request from the site form: the site comes out of every language's text, other forms are ignored
+{
+  const { requestedSite } = require('./_relatorio.js');
+  assert.strictEqual(requestedSite('Mensagem: Quero o relatório completo das 50 verificações para https://exemplo.pt/ (7 pontos encontrados).'), 'https://exemplo.pt/');
+  assert.strictEqual(requestedSite("I'd like the full report of the 50 checks for loja.com (2 issues found)."), 'loja.com');
+  assert.strictEqual(requestedSite('Quiero el informe completo de las 50 comprobaciones para a.es (0 puntos encontrados).'), 'a.es');
+  assert.strictEqual(requestedSite('Olá, quero um site novo para a minha loja (urgente).'), null);
+  console.log('relatorio ok');
+}

@@ -1038,6 +1038,7 @@ function drawer(c) {
         ${e.subject ? `<div class="${e.kind === 'estado' ? 'num' : 's'}">${esc(e.subject.replace(/^📞\s*/u, ''))}</div>` : ''}
         ${e.body ? `<pre>${esc(e.body)}</pre>` : ''}
         ${e.kind === 'email_in' && !blocked && c.email ? `<div class="acts"><button data-reply="${e.id}">Responder</button>${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">Ver no Gmail</a>` : ''}</div>`
+          : e.kind === 'rascunho' && e.body && !blocked && c.email ? `<div class="acts"><button data-use="${e.id}">Rever e enviar</button></div>`
           : e.kind === 'email_out' && e.body ? `<div class="acts"><button data-look="${e.id}">Ver como ficou</button>${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">Ver no Gmail</a>` : ''}</div>`
           : e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">Ver no Gmail</a>` : ''}</li>`;
     }).join('') || '<li>Ainda sem registos.</li>'}</ul></section>` : ''}`;
@@ -1089,6 +1090,13 @@ function drawer(c) {
     $('#replying').innerHTML = `A responder a «${esc((ev.subject || '').slice(0, 60))}» de ${fmt(ev.at)}<button aria-label="Cancelar resposta">${ic('x')}</button>`;
     $('#replying button').onclick = () => { replyTo = null; $('#replying').hidden = true; $('#mTo').value = c.email; };
     $('#mailbox').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#mBody').focus();
+  });
+  d.querySelectorAll('[data-use]').forEach((b) => b.onclick = () => { // a draft (e.g. the full SEO report) goes into the email box; sending is still a click away
+    const ev = c.events.find((x) => x.id === Number(b.dataset.use));
+    if ($('#mBody').value.trim() && !confirm('Substituir o texto que já escreveu pelo rascunho?')) return;
+    replyTo = null; $('#replying').hidden = true;
+    $('#mTo').value = c.email; $('#mSubj').value = ev.subject || ''; $('#mBody').value = ev.body;
+    $('#mailbox').scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('Rascunho no email: revê e carrega em Enviar');
   });
   $('#mPrev').onclick = () => {
     if (!$('#mBody').value.trim()) return toast('Escreva primeiro o texto');
