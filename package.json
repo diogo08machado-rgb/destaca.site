@@ -2,10 +2,10 @@
   "private": true,
   "dependencies": {
     "@anthropic-ai/sdk": "1.11.0",
-    "@neondatabase/serverless": "1.1.0",
     "imapflow": "2.9.1",
     "mailparser": "3.12.4",
     "nodemailer": "10.2.1",
+    "pg": "8.13.1",
     "web-push": "3.6.7"
   }
 }
