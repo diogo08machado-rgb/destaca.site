@@ -59,14 +59,15 @@
 </script>
 <style>
   /* only what this page adds to the site's styles */
-  .hero{position:relative}
-  .soon{align-self:flex-start;display:inline-block;background:var(--hot);color:var(--ink);font-weight:800;font-size:var(--t-s);padding:6px 12px;border-radius:999px;margin-bottom:18px}
-  /* DEST alone, still, right beside the headline */
-  .dest-hero-art{display:grid;place-items:center}
-  .dest-hero-art img{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
-  @media (min-width:861px){.dest-hero-art{position:absolute;left:min(54vw,820px);top:clamp(150px,11vw,210px);width:clamp(340px,36vw,560px)}}
-  @media (max-width:860px){.hero-h{order:1}.dest-hero-art{order:2;width:min(78vw,340px);margin:4px auto 8px}.hero-low{order:3}}
-
+  /* hero: two columns on a grid, DEST grounded beside the text */
+  .dh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(24px,4vw,64px);min-height:min(88svh,860px);padding:clamp(120px,12vw,160px) var(--m) clamp(56px,6vw,96px);background:var(--ink);color:var(--on-ink)}
+  .soon{display:inline-block;background:var(--hot);color:var(--ink);font-weight:800;font-size:var(--t-s);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+  .dh h1{font-size:clamp(48px,7.4vw,124px);line-height:.92;letter-spacing:-.045em;font-weight:800;margin:0 0 24px;max-width:9ch}
+  .dh p{font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--on-ink-soft);max-width:34ch;margin:0 0 32px}
+  .dh-art{justify-self:center;width:min(100%,520px);position:relative}
+  .dh-art::after{content:"";position:absolute;left:18%;right:18%;bottom:-2%;height:7%;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(14px);z-index:0}
+  .dh-art img{position:relative;z-index:1;width:100%;height:auto;display:block}
+  @media (max-width:860px){.dh{grid-template-columns:1fr;min-height:0;padding-top:120px}.dh-art{width:min(70vw,300px);justify-self:center;margin-top:8px}.dh .btn{width:100%;text-align:center}}
   .show{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center;padding:var(--sec) var(--m)}
   .show h2{font-size:var(--t-h2);line-height:.95;letter-spacing:-.035em;margin:0 0 20px;max-width:12ch}
   .show p{font-size:var(--t-b);line-height:1.6;color:var(--soft);max-width:44ch;margin:0}
@@ -133,15 +134,14 @@
 </header>
 
 <main id="conteudo">
-<section class="hero" id="inicio" aria-labelledby="hero-h">
-  <nav class="crumbs" aria-label="Estás aqui"><ol><li><a href="/">Início</a></li><li aria-current="page">DEST</li></ol></nav>
-  <span class="soon">Em breve</span>
-  <h1 class="hero-h lines" id="hero-h"><span class="line"><span data-line style="--i:0">Os teus vídeos,</span></span> <span class="line"><span data-line style="--i:1">feitos pelo DEST.</span></span></h1>
-  <div class="hero-low">
-    <div><p class="hero-say">O DEST é a app da Destaca para Windows. Pega nas fotos e nos clipes do teu negócio e faz vídeos curtos com voz e legendas em português de Portugal. Depois publica-os por ti no YouTube, no Instagram e no TikTok.</p></div>
-    <div class="hero-cta"><a class="btn btn-hot" href="#lista">Entrar na lista de espera</a><a class="btn btn-ghost" href="#como">Como funciona</a></div>
+<section class="dh" id="inicio" aria-labelledby="hero-h">
+  <div class="dh-text">
+    <span class="soon">Em breve</span>
+    <h1 id="hero-h">Os teus vídeos, sem editar.</h1>
+    <p>A app da Destaca que transforma as fotos do teu negócio em vídeos para TikTok, Reels e Shorts.</p>
+    <a class="btn btn-hot" href="#lista">Entrar na lista de espera</a>
   </div>
-  <div class="dest-hero-art"><img src="/assets/dest/ola-grande.webp" alt="O DEST, o robô da Destaca, a acenar" width="614" height="682" fetchpriority="high"></div>
+  <div class="dh-art"><img src="/assets/dest/ola-grande.webp" alt="O DEST, o robô da Destaca, a acenar" width="614" height="682" fetchpriority="high"></div>
 </section>
 
 <section class="show" id="como" aria-labelledby="como-h">
