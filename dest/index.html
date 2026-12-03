@@ -112,6 +112,7 @@
   .ex-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:thin}
   .ex-strip img{flex:0 0 82%;width:82%;height:auto;scroll-snap-align:start;border-radius:12px;display:block}
   .ex-after p{font-size:var(--t-s);color:var(--on-ink-soft);margin:8px 0 0}
+  .ex-raw{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:#000}
   .ex-after video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px;display:block;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.4)}
   .ex-credits{font-size:13px;color:var(--on-ink-soft);margin:24px 0 0;max-width:110ch;line-height:1.6}
   .ex-credits a{color:inherit}
@@ -166,7 +167,7 @@
 
 <section class="ex" id="exemplos" aria-labelledby="ex-h">
   <h2 id="ex-h" class="rv">Antes e depois.</h2>
-  <p class="ex-lead rv">Um exemplo de cada coisa que o DEST faz, com uma pastelaria fictícia. O carrossel foi gerado pela própria app.</p>
+  <p class="ex-lead rv">Um exemplo de cada coisa que o DEST faz. A edição, o clipe e o carrossel foram feitos pela própria app.</p>
   <ul class="ex-list">
     <li class="ex-card rv">
       <h3>Fotos que viram vídeo</h3>
@@ -178,8 +179,18 @@
       <div class="ex-before"><span class="ex-tag">Antes</span><img src="/assets/dest/exemplos/pastelaria-1.webp" alt="Foto de pães numa banca" width="320" height="320" loading="lazy"><p>1 foto e uma frase sobre o negócio</p></div>
       <div class="ex-after"><span class="ex-tag hot">Depois</span><div class="ex-strip" tabindex="0" aria-label="Slides do carrossel gerado pelo DEST"><img src="/assets/dest/exemplos/carrossel-1.webp" alt="Slide 1: Pão acabado de sair. Toda a manhã, ainda quente, ainda fresco." width="540" height="675" loading="lazy"><img src="/assets/dest/exemplos/carrossel-4.webp" alt="Slide 4: Pastelaria de bairro. Aqui, a vizinhança é família." width="540" height="675" loading="lazy"><img src="/assets/dest/exemplos/carrossel-6.webp" alt="Último slide: Passa cá amanhã." width="540" height="675" loading="lazy"></div><p>Carrossel para o Instagram, com texto e logótipo</p></div>
     </li>
+    <li class="ex-card rv">
+      <h3>Vídeo falado editado</h3>
+      <div class="ex-before"><span class="ex-tag">Antes</span><video class="ex-raw" src="/assets/dest/exemplos/falado-antes.mp4" poster="/assets/dest/exemplos/falado-antes.jpg" muted loop playsinline preload="none" width="640" height="360" aria-label="Vídeo original, deitado e sem edição"></video><p>Vídeo deitado, gravado em bruto</p></div>
+      <div class="ex-after"><span class="ex-tag hot">Depois</span><video src="/assets/dest/exemplos/falado.mp4" poster="/assets/dest/exemplos/falado.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="O mesmo vídeo editado pelo DEST: vertical, com cortes, zooms e legendas"></video><p>Vertical, com cortes, zooms e legendas</p></div>
+    </li>
+    <li class="ex-card rv">
+      <h3>Clipes de um vídeo longo</h3>
+      <div class="ex-before"><span class="ex-tag">Antes</span><img class="ex-raw" src="/assets/dest/exemplos/longo.jpg" alt="Reportagem de 2 minutos e 20 segundos" width="640" height="360" loading="lazy"><p>Reportagem de 2 min 20 s</p></div>
+      <div class="ex-after"><span class="ex-tag hot">Depois</span><video src="/assets/dest/exemplos/clipe.mp4" poster="/assets/dest/exemplos/clipe.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Clipe de 16 segundos escolhido pelo DEST, com título"></video><p>O melhor momento, com título</p></div>
+    </li>
   </ul>
-  <p class="ex-credits">Negócio fictício. Fotos com licença livre CC0: <a href="https://commons.wikimedia.org/wiki/File:Big_loaves_of_bread_for_sale.jpg">Ahmet Düz</a>, <a href="https://commons.wikimedia.org/wiki/File:Loaves_of_Bread_(Unsplash).jpg">Clark Young</a> (Wikimedia Commons), <a href="https://www.rawpixel.com/image/448404/free-photo-image-croissant-assortment-bake">Jakub Kapusnak</a> e <a href="https://www.rawpixel.com/image/5918528/image-public-domain-food-free">rawpixel</a>.</p>
+  <p class="ex-credits">Edição e clipe feitos a partir da reportagem <a href="https://commons.wikimedia.org/wiki/File:Universit%C3%A1rios_preparam_carro_el%C3%A9trico_para_estreia_em_competi%C3%A7%C3%B5es_internacionais.webm">«Universitários preparam carro elétrico para estreia em competições internacionais»</a>, Agência Lusa, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>, via Wikimedia Commons. Pastelaria fictícia, fotos com licença livre CC0: <a href="https://commons.wikimedia.org/wiki/File:Big_loaves_of_bread_for_sale.jpg">Ahmet Düz</a>, <a href="https://commons.wikimedia.org/wiki/File:Loaves_of_Bread_(Unsplash).jpg">Clark Young</a> (Wikimedia Commons), <a href="https://www.rawpixel.com/image/448404/free-photo-image-croissant-assortment-bake">Jakub Kapusnak</a> e <a href="https://www.rawpixel.com/image/5918528/image-public-domain-food-free">rawpixel</a>.</p>
 </section>
 
 <section class="services" aria-labelledby="faz-h">
@@ -277,7 +288,7 @@
 <script>
 // Example videos play only while on screen, and not at all for people who ask for less motion
 (() => {
-  const vs = document.querySelectorAll('.ex-after video');
+  const vs = document.querySelectorAll('.ex video');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { vs.forEach(v => v.controls = true); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => { e.target.controls = true; }); else e.target.pause(); }), { threshold: .35 });
   vs.forEach(v => io.observe(v));
