@@ -46,7 +46,8 @@
    "@id": "https://destaca.site/dest/#perguntas",
    "mainEntity": [
     { "@type": "Question", "name": "Quando sai o DEST?", "acceptedAnswer": { "@type": "Answer", "text": "Em breve. Quem está na lista de espera é avisado primeiro por email e é o primeiro a experimentar." } },
-    { "@type": "Question", "name": "Quanto vai custar?", "acceptedAnswer": { "@type": "Answer", "text": "Os planos são anunciados no lançamento. Quem está na lista de espera fica a saber antes de toda a gente." } },
+    { "@type": "Question", "name": "Quanto vai custar?", "acceptedAnswer": { "@type": "Answer", "text": "Os planos são anunciados no lançamento. Quem está na lista de espera fica a saber antes de toda a gente e tem desconto." } },
+    { "@type": "Question", "name": "O DEST publica nas redes sozinho?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Ligas as tuas contas do YouTube, do Instagram e do TikTok e o DEST publica ou agenda os vídeos por ti, pelas ligações oficiais de cada rede. Para agendar, o PC tem de estar ligado à hora marcada." } },
     { "@type": "Question", "name": "As minhas fotos e vídeos saem do meu computador?", "acceptedAnswer": { "@type": "Answer", "text": "Não. O DEST trabalha no teu PC: as fotos, os clipes e o kit de marca ficam lá. Não são enviados para servidores." } },
     { "@type": "Question", "name": "Que computador preciso?", "acceptedAnswer": { "@type": "Answer", "text": "Windows 10 ou 11 com 8 GB de memória. Não precisas de placa gráfica." } },
     { "@type": "Question", "name": "Funciona em Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Para já, só em Windows." } },
@@ -60,10 +61,11 @@
   /* only what this page adds to the site's styles */
   .hero{position:relative}
   .soon{align-self:flex-start;display:inline-block;background:var(--hot);color:var(--ink);font-weight:800;font-size:var(--t-s);padding:6px 12px;border-radius:999px;margin-bottom:18px}
-  .dest-hero-art{display:flex;justify-content:center;align-items:flex-end}
-  .dest-hero-art img{width:min(340px,60vw);height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
-  @media (min-width:861px){.dest-hero-art{position:absolute;right:var(--m);top:clamp(180px,16vw,260px)}.dest-hero-art img{width:clamp(240px,24vw,318px)}}
-  @media (max-width:860px){.dest-hero-art{order:1;justify-content:flex-end;margin:-40px 0 -8px}.dest-hero-art img{width:150px}}
+  /* DEST alone, still, right beside the headline */
+  .dest-hero-art{display:grid;place-items:center}
+  .dest-hero-art img{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+  @media (min-width:861px){.dest-hero-art{position:absolute;left:min(54vw,820px);top:clamp(150px,11vw,210px);width:clamp(340px,36vw,560px)}}
+  @media (max-width:860px){.hero-h{order:1}.dest-hero-art{order:2;width:min(78vw,340px);margin:4px auto 8px}.hero-low{order:3}}
 
   .show{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center;padding:var(--sec) var(--m)}
   .show h2{font-size:var(--t-h2);line-height:.95;letter-spacing:-.035em;margin:0 0 20px;max-width:12ch}
@@ -93,6 +95,27 @@
   @keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   @media (prefers-reduced-motion:reduce){.scene,.scene b,.phone-bar::after{animation:none}.scene:nth-child(1){opacity:1}.scene b{transform:none}}
 
+  /* before / after examples */
+  .ex{background:var(--ink);color:var(--on-ink);padding:var(--sec) var(--m)}
+  .ex h2{font-size:var(--t-h2);line-height:.95;letter-spacing:-.035em;margin:0 0 16px;max-width:14ch}
+  .ex-lead{font-size:var(--t-b);line-height:1.6;color:var(--on-ink-soft);max-width:48ch;margin:0 0 clamp(32px,4vw,56px)}
+  .ex-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+  .ex-card{background:var(--well);border-radius:28px;padding:18px;display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:center}
+  .ex-card h3{grid-column:1/-1;margin:2px 4px 0;font-size:var(--t-h3);letter-spacing:-.02em}
+  .ex-tag{display:inline-block;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--on-ink);color:var(--ink)}
+  .ex-tag.hot{background:var(--hot)}
+  .ex-before .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .ex-before img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+  .ex-before p{font-size:var(--t-s);color:var(--on-ink-soft);margin:8px 0 0}
+  .ex-before>img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+  .ex-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:thin}
+  .ex-strip img{flex:0 0 82%;width:82%;height:auto;scroll-snap-align:start;border-radius:12px;display:block}
+  .ex-after p{font-size:var(--t-s);color:var(--on-ink-soft);margin:8px 0 0}
+  .ex-after video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px;display:block;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .ex-credits{font-size:13px;color:var(--on-ink-soft);margin:24px 0 0;max-width:110ch;line-height:1.6}
+  .ex-credits a{color:inherit}
+  @media (max-width:1000px){.ex-list{grid-template-columns:1fr;max-width:620px}}
+
   .waitlist .q-intro p{max-width:40ch}
   @media (max-width:860px){.show{grid-template-columns:1fr}.phone{margin:0 auto}}
 </style>
@@ -115,10 +138,10 @@
   <span class="soon">Em breve</span>
   <h1 class="hero-h lines" id="hero-h"><span class="line"><span data-line style="--i:0">Os teus vídeos,</span></span> <span class="line"><span data-line style="--i:1">feitos pelo DEST.</span></span></h1>
   <div class="hero-low">
-    <div><p class="hero-say">O DEST é a app da Destaca para Windows. Pega nas fotos e nos clipes do teu negócio e faz vídeos curtos para TikTok, Reels e Shorts, com voz e legendas em português de Portugal.</p></div>
+    <div><p class="hero-say">O DEST é a app da Destaca para Windows. Pega nas fotos e nos clipes do teu negócio e faz vídeos curtos com voz e legendas em português de Portugal. Depois publica-os por ti no YouTube, no Instagram e no TikTok.</p></div>
     <div class="hero-cta"><a class="btn btn-hot" href="#lista">Entrar na lista de espera</a><a class="btn btn-ghost" href="#como">Como funciona</a></div>
   </div>
-  <div class="dest-hero-art"><img src="/assets/dest/ola-transparente.png" alt="O DEST, o robô da Destaca, a acenar" width="318" height="320"></div>
+  <div class="dest-hero-art"><img src="/assets/dest/ola-grande.webp" alt="O DEST, o robô da Destaca, a acenar" width="614" height="682" fetchpriority="high"></div>
 </section>
 
 <section class="show" id="como" aria-labelledby="como-h">
@@ -141,6 +164,24 @@
   </div>
 </section>
 
+<section class="ex" id="exemplos" aria-labelledby="ex-h">
+  <h2 id="ex-h" class="rv">Antes e depois.</h2>
+  <p class="ex-lead rv">Um exemplo de cada coisa que o DEST faz, com uma pastelaria fictícia. O carrossel foi gerado pela própria app.</p>
+  <ul class="ex-list">
+    <li class="ex-card rv">
+      <h3>Fotos que viram vídeo</h3>
+      <div class="ex-before"><span class="ex-tag">Antes</span><div class="grid"><img src="/assets/dest/exemplos/pastelaria-1.webp" alt="Pães numa banca" width="320" height="320" loading="lazy"><img src="/assets/dest/exemplos/pastelaria-2.webp" alt="Pães numa prateleira" width="320" height="320" loading="lazy"><img src="/assets/dest/exemplos/pastelaria-3.webp" alt="Croissants num prato" width="320" height="320" loading="lazy"><img src="/assets/dest/exemplos/pastelaria-4.webp" alt="Vitrine de bolos" width="320" height="320" loading="lazy"></div><p>4 fotos do telemóvel</p></div>
+      <div class="ex-after"><span class="ex-tag hot">Depois</span><video src="/assets/dest/exemplos/pastelaria.mp4" poster="/assets/dest/exemplos/pastelaria.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Vídeo vertical feito com as quatro fotos, com legendas e as cores da pastelaria"></video></div>
+    </li>
+    <li class="ex-card ex-wide rv">
+      <h3>Uma foto que vira carrossel</h3>
+      <div class="ex-before"><span class="ex-tag">Antes</span><img src="/assets/dest/exemplos/pastelaria-1.webp" alt="Foto de pães numa banca" width="320" height="320" loading="lazy"><p>1 foto e uma frase sobre o negócio</p></div>
+      <div class="ex-after"><span class="ex-tag hot">Depois</span><div class="ex-strip" tabindex="0" aria-label="Slides do carrossel gerado pelo DEST"><img src="/assets/dest/exemplos/carrossel-1.webp" alt="Slide 1: Pão acabado de sair. Toda a manhã, ainda quente, ainda fresco." width="540" height="675" loading="lazy"><img src="/assets/dest/exemplos/carrossel-4.webp" alt="Slide 4: Pastelaria de bairro. Aqui, a vizinhança é família." width="540" height="675" loading="lazy"><img src="/assets/dest/exemplos/carrossel-6.webp" alt="Último slide: Passa cá amanhã." width="540" height="675" loading="lazy"></div><p>Carrossel para o Instagram, com texto e logótipo</p></div>
+    </li>
+  </ul>
+  <p class="ex-credits">Negócio fictício. Fotos com licença livre CC0: <a href="https://commons.wikimedia.org/wiki/File:Big_loaves_of_bread_for_sale.jpg">Ahmet Düz</a>, <a href="https://commons.wikimedia.org/wiki/File:Loaves_of_Bread_(Unsplash).jpg">Clark Young</a> (Wikimedia Commons), <a href="https://www.rawpixel.com/image/448404/free-photo-image-croissant-assortment-bake">Jakub Kapusnak</a> e <a href="https://www.rawpixel.com/image/5918528/image-public-domain-food-free">rawpixel</a>.</p>
+</section>
+
 <section class="services" aria-labelledby="faz-h">
   <ul class="cap">
     <li class="cap-head"><h2 id="faz-h">O que o DEST faz</h2></li>
@@ -150,6 +191,8 @@
     <li class="rv"><h3>Edição de vídeos falados</h3><p>Gravas-te a falar e o DEST põe legendas, cortes e um final com o teu contacto.</p></li>
     <li class="rv"><h3>Clipes de vídeos longos</h3><p>De um vídeo comprido, o DEST tira os melhores momentos e faz vários vídeos curtos.</p></li>
     <li class="rv"><h3>Texto do post incluído</h3><p>Legenda, hashtags e ideias de conteúdo para não ficares sem saber o que publicar.</p></li>
+    <li class="rv"><h3>Publicação automática</h3><p>O DEST publica e agenda os vídeos por ti no YouTube, no Instagram e no TikTok, pelas ligações oficiais de cada rede.</p></li>
+    <li class="rv"><h3>Desconto para a lista de espera</h3><p>Quem entra agora na lista de espera tem desconto no lançamento.</p></li>
   </ul>
 </section>
 
@@ -160,7 +203,7 @@
 <section class="quote waitlist" id="lista" aria-labelledby="lista-h">
   <div class="q-intro">
     <h2 class="h2 rv" id="lista-h">Entra na lista de espera.</h2>
-    <p class="rv">Avisamos-te por email quando o DEST estiver pronto, e quem está na lista é o primeiro a experimentar.</p>
+    <p class="rv">Avisamos-te por email quando o DEST estiver pronto. Quem está na lista é o primeiro a experimentar e tem desconto no lançamento.</p>
   </div>
   <div class="lead-card">
     <form class="lead-form" id="lista-form" data-key="e75ed6ec-12ad-400f-89c3-3cf0e096b9d8" novalidate>
@@ -196,7 +239,8 @@
 <section class="faq" id="perguntas" aria-labelledby="perguntas-h">
   <div class="qa head"><h2 id="perguntas-h">Perguntas sobre o DEST.</h2><p>Não encontras a tua? Escreve para <a href="mailto:contacto@destaca.site">contacto@destaca.site</a>.</p></div>
   <div class="qa rv"><h3>Quando sai o DEST?</h3><p>Em breve. Quem está na lista de espera é avisado primeiro por email e é o primeiro a experimentar.</p></div>
-  <div class="qa rv"><h3>Quanto vai custar?</h3><p>Os planos são anunciados no lançamento. Quem está na lista de espera fica a saber antes de toda a gente.</p></div>
+  <div class="qa rv"><h3>Quanto vai custar?</h3><p>Os planos são anunciados no lançamento. Quem está na lista de espera fica a saber antes de toda a gente e tem desconto.</p></div>
+  <div class="qa rv"><h3>O DEST publica nas redes sozinho?</h3><p>Sim. Ligas as tuas contas do YouTube, do Instagram e do TikTok e o DEST publica ou agenda os vídeos por ti, pelas ligações oficiais de cada rede. Para agendar, o PC tem de estar ligado à hora marcada.</p></div>
   <div class="qa rv"><h3>As minhas fotos e vídeos saem do meu computador?</h3><p>Não. O DEST trabalha no teu PC: as fotos, os clipes e o kit de marca ficam lá. Não são enviados para servidores.</p></div>
   <div class="qa rv"><h3>Que computador preciso?</h3><p>Windows 10 ou 11 com 8 GB de memória. Não precisas de placa gráfica.</p></div>
   <div class="qa rv"><h3>Funciona em Mac?</h3><p>Para já, só em Windows.</p></div>
@@ -231,6 +275,13 @@
 </div>
 
 <script>
+// Example videos play only while on screen, and not at all for people who ask for less motion
+(() => {
+  const vs = document.querySelectorAll('.ex-after video');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { vs.forEach(v => v.controls = true); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => { e.target.controls = true; }); else e.target.pause(); }), { threshold: .35 });
+  vs.forEach(v => io.observe(v));
+})();
 // Waiting list: same path as the site's other forms (Cloudflare Turnstile via /api/verificar, then Web3Forms to contacto@destaca.site, where the CRM picks it up)
 (() => {
   const fm = document.getElementById('lista-form'), st = document.getElementById('lista-status'), done = document.getElementById('lista-done'), sb = fm.querySelector('button[type="submit"]');
