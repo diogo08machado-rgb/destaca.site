@@ -308,6 +308,7 @@ td small { color: var(--mut); display: block; }
       <button data-view="send">Envios <i id="sendN"></i></button>
       <button data-view="tpl">Modelos</button>
       <button data-view="nl">Newsletter <i id="nlN"></i></button>
+      <button data-view="rel">Relatórios <i id="relN"></i></button>
     </nav>
     <span class="sp"></span>
     <button id="sync" title="Ir buscar emails novos ao Gmail"><i data-ic="refresh"></i>Gmail <small id="syncAt"></small></button>
@@ -374,6 +375,17 @@ td small { color: var(--mut); display: block; }
     <div class="panel nlcal"><label>Próxima newsletter <input type="date" id="nlNext"></label> <span>às 10:00, depois de 15 em 15 dias. Três dias antes aparece aqui o rascunho e recebes uma notificação. <b>Só sai se for aprovada.</b></span></div>
     <div class="panel nlwel" id="nlWelcome"></div>
     <div id="nlList"></div>
+  </main>
+  <main id="vRel" hidden>
+    <div class="bar"><h2 class="vh">Relatórios SEO completos</h2></div>
+    <p class="hint">Os pedidos feitos no site («Pedir o relatório completo») aparecem aqui sozinhos, já com o relatório das 69 verificações escrito. Para quem pediu por telefone ou email, gera-o em baixo. <b>Nada sai sem carregares em Enviar.</b></p>
+    <form class="panel nlcard relnew" id="relForm">
+      <label>Site a analisar<input name="site" placeholder="exemplo.pt" required></label>
+      <label>Email de quem pediu<input name="email" type="email" placeholder="geral@exemplo.pt" required></label>
+      <label>Nome ou empresa<input name="name" placeholder="opcional"></label>
+      <button class="pri" id="relGo">Gerar relatório</button>
+    </form>
+    <div id="relList"></div>
   </main>
   <main id="vTpl" hidden>
     <div class="bar"><h2 class="vh">Modelos de email</h2><span class="sp"></span><button class="pri" id="newTpl">+ Novo modelo</button></div>
@@ -515,8 +527,9 @@ $('#logout').onclick = async () => { await fetch('/api/crm?a=logout', { method: 
 let all = [], stage = '', shown = 200, templates = [], view = 'follow';
 function show(v) {
   view = v;
-  for (const [id, name] of [['vFollow', 'follow'], ['vList', 'list'], ['vCall', 'call'], ['vSend', 'send'], ['vTpl', 'tpl'], ['vNl', 'nl']]) $('#' + id).hidden = name !== v;
+  for (const [id, name] of [['vFollow', 'follow'], ['vList', 'list'], ['vCall', 'call'], ['vSend', 'send'], ['vTpl', 'tpl'], ['vNl', 'nl'], ['vRel', 'rel']]) $('#' + id).hidden = name !== v;
   if (v === 'nl') loadNl();
+  if (v === 'rel') loadRel();
   if (v === 'call') loadCalls();
   if (v === 'send') openSend();
   document.querySelectorAll('.tabs button').forEach((b) => b.dataset.view === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
@@ -529,8 +542,9 @@ async function start() {
   try { const me = await api('me'); $('#me').textContent = me.username; } catch { return; }
   $('#login').hidden = true; $('#app').hidden = false;
   // everything at once: the follow-up lists, the company list, the queue count and the company in the link
-  show(location.hash === '#nl' ? 'nl' : 'follow'); // notifications about the newsletter open /crm/#nl
+  show({ '#nl': 'nl', '#rel': 'rel' }[location.hash] || 'follow'); // notifications open /crm/#nl and /crm/#rel
   load();
+  api('reports').then((r) => { $('#relN').textContent = r.filter((x) => !x.sent_at).length || ''; }).catch(() => {});
   api('nl').then((n) => { $('#nlN').textContent = n.items.filter((x) => x.status === 'rascunho').length || ''; }).catch(() => {});
   api('outbox').then((o) => { $('#sendN').textContent = o.filter((x) => x.status === 'agendado').length || ''; }).catch(() => {});
   api('calls').then((c) => { calls = c; $('#callN').textContent = c.todo.length || ''; }).catch(() => {});
@@ -823,6 +837,49 @@ $('#nlNew').onclick = async (e) => {
   try { await api('nl', { body: { new: 'periodica' } }); toast('Rascunho criado: revê e aprova'); loadNl(); } catch { } finally { b.disabled = false; b.textContent = '+ Rascunho agora'; }
 };
 $('#nlNext').onchange = async (e) => { try { await api('nl', { body: { next: e.target.value } }); toast('Data da próxima newsletter mudada'); loadNl(); } catch { loadNl(); } };
+
+// ---- full SEO reports: drafts made from the site form or by hand, reviewed and sent from here
+let relData = [];
+async function loadRel() {
+  relData = await api('reports');
+  $('#relN').textContent = relData.filter((x) => !x.sent_at).length || '';
+  $('#relList').innerHTML = relData.map((x) => {
+    const done = !!x.sent_at, blocked = x.stage === 'nao_contactar';
+    return `<article class="panel nlcard" data-id="${x.id}">
+      <div class="row" style="margin:0"><span class="st ${done ? 'st-enviado' : 'st-a'}">${done ? 'Enviado' : 'Por enviar'}</span><b>${esc(x.name)}</b>
+        <small class="sp" style="flex:1">${done ? `enviado ${fmt(x.sent_at)}` : `pedido ${fmt(x.at)}`}</small><button type="button" data-rel-open>Abrir empresa</button></div>
+      ${blocked ? '<p class="hint" style="color:var(--bad)">Esta empresa pediu REMOVER: não se envia.</p>' : ''}
+      <label>Para<input name="to" type="email" value="${esc(x.email || '')}" ${done ? 'readonly' : ''}></label>
+      <label>Assunto<input name="subject" value="${esc(x.subject)}" readonly title="Fixo: é por ele que o CRM sabe que o relatório já foi enviado"></label>
+      <label>Texto<textarea name="body" rows="${done ? 5 : 16}" ${done ? 'readonly' : ''}>${esc(x.body)}</textarea></label>
+      ${done || blocked ? '' : `<div class="row" style="margin:0"><button type="button" class="go-sm" data-rel-send>Enviar</button><span class="sp" style="flex:1"></span><button type="button" class="danger" data-rel-del>Descartar</button></div>`}
+    </article>`;
+  }).join('') || '<p class="hint">Ainda não há relatórios.</p>';
+}
+$('#relForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const b = $('#relGo'); b.disabled = true; b.textContent = 'A analisar o site…';
+  try { await api('report', { body: Object.fromEntries(new FormData(e.target)) }); e.target.reset(); toast('Relatório pronto: revê e envia'); loadRel(); refresh(); }
+  catch { } finally { b.disabled = false; b.textContent = 'Gerar relatório'; }
+};
+$('#relList').onclick = async (e) => {
+  const card = e.target.closest('article'), btn = e.target.closest('button'); if (!card || !btn) return;
+  const x = relData.find((r) => r.id === Number(card.dataset.id));
+  if (btn.hasAttribute('data-rel-open')) return open(x.company_id);
+  if (btn.hasAttribute('data-rel-del')) {
+    if (!confirm('Descartar este relatório? (não envia nada)')) return;
+    await api('event', { method: 'DELETE', qs: `&id=${x.id}` }); return loadRel();
+  }
+  const to = card.querySelector('[name=to]').value.trim(), subject = card.querySelector('[name=subject]').value.trim(), body = card.querySelector('[name=body]').value.trim();
+  if (!to || !subject || !body) return toast('Falta o email, o assunto ou o texto');
+  if (FORBIDDEN.test(subject + body)) return toast('Tire «grátis/gratuito/sem custo» do texto (risco de spam)');
+  if (!confirm(`Enviar o relatório para ${to}?`)) return;
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  try {
+    await api('send', { body: { company_id: x.company_id, to, subject, body } });
+    toast('Relatório enviado'); loadRel(); refresh();
+  } catch { btn.disabled = false; btn.textContent = 'Enviar'; }
+};
 
 // ---- site link, analysis score, e-mail preview
 const nota = (s) => s == null ? '<span class="nota n-none" title="Site sem análise">sem nota</span>'

@@ -324,7 +324,7 @@ async function reportDraft({ company_id, site, ext }) {
     const e = await addEvent({ company_id, kind: 'rascunho', subject: r.subject, body: r.text, ext_id: ext, by: 'relatório' }, 'agente');
     if (e.duplicate) return;
     const [co] = await q('select name from companies where id=$1', [company_id]);
-    await notify('Relatório para rever', `${co.name} pediu o relatório completo de ${r.host} (${r.checks} verificações). O rascunho está no CRM: revê e envia.`, `https://destaca.site/crm/#e=${company_id}`, 4);
+    await notify('Relatório para rever', `${co.name} pediu o relatório completo de ${r.host} (${r.checks} verificações). Está no CRM em Relatórios: revê e envia.`, 'https://destaca.site/crm/#rel', 4);
   } catch (err) {
     await addEvent({ company_id, kind: 'nota', subject: `Não consegui gerar o relatório de ${site}`, body: `${err.key || err.message}
 Gera-o à mão: node api/_relatorio.js ${site}`, ext_id: ext + ':erro' }, 'agente').catch(() => {});
@@ -808,6 +808,21 @@ module.exports = async function handler(req, res) {
     }
     if (a === 'sync') return send(200, await syncMail({ force: url.searchParams.get('force') === '1' }));
     if (a === 'send' && req.method === 'POST') return send(200, await sendMail(await readBody(req), by));
+    if (a === 'reports') return send(200, await q(`select e.id, e.at, e.subject, e.body, e.company_id, c.name, c.email, c.stage,
+        (select max(o.at) from events o where o.company_id=e.company_id and o.kind='email_out' and o.subject=e.subject and o.at>=e.at) sent_at
+      from events e join companies c on c.id=e.company_id where e.kind='rascunho' and e.subject like 'Relatório completo do site %'
+      order by (select max(o.at) from events o where o.company_id=e.company_id and o.kind='email_out' and o.subject=e.subject and o.at>=e.at) is not null, e.at desc limit 60`));
+    if (a === 'report' && req.method === 'POST') { // a report asked for by phone, email or in person: same draft as the site form makes
+      const b = await readBody(req), site = String(b.site || '').trim();
+      if (!/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(site)) throw fail('Endereço do site inválido.', 400);
+      const email = String(b.email || '').trim().toLowerCase();
+      if (!b.company_id && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) throw fail('Falta o email de quem pediu.', 400);
+      const c = await findCompany({ company_id: Number(b.company_id) || undefined, email, create: true, name: String(b.name || '').trim() || email }, by);
+      if (!c) throw fail('empresa não encontrada', 404);
+      if (email && !c.email) await q('update companies set email=$2 where id=$1', [c.id, email]);
+      const r = await rel.report(site).catch((e) => { throw fail(`Não consegui analisar ${site}: ${e.key || e.message}`, 502); });
+      return send(200, await addEvent({ company_id: c.id, kind: 'rascunho', subject: r.subject, body: r.text, by: 'relatório' }, by));
+    }
     if (a === 'followups') return send(200, await followUps(Number(url.searchParams.get('days')) || 7));
     if (a === 'templates' && req.method === 'GET') { await seedTemplates(); return send(200, await q('select * from templates order by name')); }
     if (a === 'templates' && req.method === 'POST') {
