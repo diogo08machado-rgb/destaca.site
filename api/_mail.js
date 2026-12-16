@@ -87,10 +87,10 @@ function build(text) {
 }
 
 // Sends from contacto@destaca.site (Gmail keeps a copy in "Enviados"). Replies carry In-Reply-To/References so Gmail threads them.
-async function send({ to, subject, text, inReplyTo, references }) {
+async function send({ to, subject, text, inReplyTo, references, attachments }) {
   if (FORBIDDEN.test(subject + text)) throw Object.assign(new Error('Tire «grátis/gratuito/sem custo» do texto (risco de spam).'), { code: 400 });
   const t = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: USER, pass: process.env.GMAIL_APP_PASSWORD } });
-  const info = await t.sendMail({ from: { name: 'Destaca', address: USER }, to, subject, ...build(text), inReplyTo, references });
+  const info = await t.sendMail({ from: { name: 'Destaca', address: USER }, to, subject, ...build(text), inReplyTo, references, attachments });
   return info.messageId;
 }
 

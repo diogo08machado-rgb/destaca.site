@@ -373,7 +373,11 @@ async function sendMail(b, by) {
     const [orig] = await q('select message_id from events where id=$1 and company_id=$2', [b.reply_to, c.id]);
     if (orig?.message_id) { inReplyTo = orig.message_id; references = [orig.message_id]; }
   }
-  const messageId = await mail.send({ to, subject, text, inReplyTo, references });
+  // the full SEO report goes with a Word file that explains it, made fresh from the site at sending time
+  const site = /^Relatório completo do site (\S+)$/.exec(subject)?.[1];
+  const attachments = site ? await rel.report(site).then((r) => [{ filename: r.filename, content: r.docx }])
+    .catch((e) => { throw fail(`Não consegui fazer o Word do relatório (${e.key || e.message}). Tenta outra vez.`, 502); }) : undefined;
+  const messageId = await mail.send({ to, subject, text, inReplyTo, references, attachments });
   await q('update events set unread=false where company_id=$1 and unread', [c.id]);
   return addEvent({ company_id: c.id, kind: 'email_out', subject, body: text, ext_id: `gmail:${messageId}`, message_id: messageId,
     from_addr: mail.USER, to_addr: to, link: gmailLink(messageId) }, by);
